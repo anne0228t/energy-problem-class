@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>에너지 문제 완전 극복</title>
+<meta name="claude:search" content="중학교 3학년 과학 에너지 문제 만들기 시뮬레이션. 위치 에너지, 운동 에너지, 역학적 에너지 전환, 일과 에너지 전환 중 하나를 골라 물체, 질량, 높이, 속력, 공기 저항을 정하면 문제 문장, 움직이는 그림, 식과 풀이가 함께 바뀐다. 롤러코스터의 네 지점이나 낙하 중 두 에너지를 비교하는 응용 상황도 있다. 난이도 세 단계, 교과서식 유형별 연습, 10문제 모의고사와 상장이 있다. 파란 하늘 놀이공원 표지.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--y:#ffd02e;--ink:#1d1a2e;--line:#d9d6e0;--soft:#f5f3ee;
+--m:#7a35b0;--h:#0b5fc9;--v:#cf2a20;--f:#08734a;--s:#8d5200;--e:#1d1a2e;--t:#6b6676}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:2px solid var(--ink);background:#fff;border-radius:8px;padding:6px 14px;font-weight:500}
+button[aria-pressed=true],button.go{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid #0b5fc9;outline-offset:2px}
+h1,h2,h3,p{margin:0}
+h1,h2,nav b,.big{font-family:"Black Han Sans","Malgun Gothic",sans-serif;font-weight:700;font-synthesis:none}
+[hidden]{display:none!important}
+
+#home{min-height:100vh;display:flex;flex-direction:column}
+.hero{position:relative;flex:1;min-height:clamp(500px,70vh,760px);overflow:hidden;background:#1565bd}
+.top{position:relative;padding:clamp(24px,4vw,52px) max(5vw,16px) 0;max-width:1320px;margin:auto;color:#fff}
+h1{font-size:clamp(44px,9vw,104px);line-height:1.02}
+.top p{font-size:clamp(17px,2.2vw,22px);font-weight:500;margin:12px 0 0;max-width:25em}
+#coaster{position:absolute;inset:0;width:100%;height:100%}
+.gates{background:var(--ink);padding:22px max(5vw,16px) 30px;color:#fff}
+.gates h2{font-size:22px;margin-bottom:12px}
+.gates div{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));max-width:1240px}
+.gates a svg{float:right;width:74px;height:74px;margin:-4px -6px 0 6px}
+.gates .wide{grid-column:span 2;background:var(--y)}.gates .wide:hover{background:#fff}
+.gates a{display:flow-root;background:#fff;color:var(--ink);text-decoration:none;border-radius:10px;padding:14px 16px;border-bottom:7px solid var(--c)}
+.gates a:hover{background:var(--y)}
+.gates b{display:block;font-size:19px;line-height:1.3}
+.gates span{font-size:15px}
+@media(max-width:900px){.gates div{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+nav{background:#12509e;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:8px 16px}
+nav a{color:#fff;text-decoration:none;min-height:44px;display:flex;align-items:center;font-weight:500}
+nav a[aria-current]{box-shadow:inset 0 -4px var(--y);font-weight:700}
+nav a b{font-size:22px}
+main{max-width:1440px;margin:auto;padding:16px;display:grid;gap:16px 24px;align-items:start}
+@media(min-width:680px){main{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"p p" "c s"}}
+@media(min-width:1080px){main{grid-template-columns:270px minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"c p s"}}
+#ctl{grid-area:c}#pic{grid-area:p}#sol{grid-area:s}
+@media(max-width:679px){#ctl,#pic,#sol{grid-area:auto}#pic{order:-1}}
+h3{font-size:18px;line-height:1.35}
+fieldset{border:0;padding:0;margin:0 0 16px}
+legend{font-weight:700;padding:0;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{border-width:1.5px;padding:4px 11px}
+.num{margin-bottom:14px}
+.num label{font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.num span{display:flex;align-items:center;gap:6px;font-weight:500;white-space:nowrap}
+.num input[type=number]{width:92px;min-height:44px;border:2px solid var(--c);border-radius:8px;padding:4px 8px;text-align:right;font-weight:700;color:var(--c)}
+input[type=range]{width:100%;height:32px;accent-color:var(--c,var(--ink));margin:0}
+#prob{background:var(--soft);border-radius:10px;padding:14px 18px;font-size:18px;line-height:1.75}
+#scene{display:block;width:100%;height:auto;margin-top:12px;border-radius:10px;background:#dff1fb}
+#scene text{font:700 19px "IBM Plex Sans KR","Malgun Gothic",sans-serif;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.play{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;margin:10px 0}
+.bar{display:grid;grid-template-columns:8.2em minmax(0,1fr) 6.2em;gap:8px;align-items:center;font-size:15px;margin:5px 0}
+.bar i{display:block;height:20px;background:#eceaf0;border-radius:3px;overflow:hidden}
+.bar i u{display:block;height:100%}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.q{font-weight:700;border-radius:4px;padding:1px 3px;cursor:pointer;white-space:nowrap}
+.q.on{background:currentColor}.q.on>span{color:#fff}
+.plain .q{color:inherit}
+#exam main,#types main{display:block;max-width:1160px;padding-bottom:60px}
+.qq{display:grid;gap:18px 28px;align-items:start;margin:14px 0}
+@media(min-width:820px){.qq.two{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.qq svg,.pic{display:block;width:100%;height:auto;border-radius:12px}
+.qq text,#scene text{font:700 19px "IBM Plex Sans KR","Malgun Gothic",sans-serif;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.stem{font-size:18px;line-height:1.75}
+.bogi{border:2px solid var(--ink);border-radius:10px;padding:10px 16px;margin:12px 0}.bogi p{padding:3px 0}
+.five button{padding:6px 4px}.five{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px}
+.pairs{line-height:3.2;font-size:18px}.pairs span{white-space:nowrap}.pairs button{padding:2px 12px;margin:0 2px;border-width:1.5px}
+.qq table{border-collapse:collapse;width:100%;margin:12px 0;text-align:center}.qq td,.qq th{border:1.5px solid var(--ink);padding:6px 4px}.qq th{background:var(--soft)}
+.qq td input{width:100%;max-width:92px;min-height:44px;border:2px solid #0b5fc9;border-radius:6px;text-align:center}
+.one input{width:130px;min-height:48px;border:2px solid var(--ink);border-radius:8px;text-align:right;padding:4px 10px;font-weight:700}
+textarea{width:100%;min-height:130px;font:inherit;border:2px solid var(--ink);border-radius:10px;padding:10px 12px;margin-top:10px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.dots button{width:44px;padding:0}.dots .did{background:#cfe3fa}.dots [aria-current]{background:var(--ink);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.exp{background:var(--soft);border-radius:10px;padding:14px 18px;margin-top:12px}
+.big{font-size:clamp(34px,6vw,60px);line-height:1.1}
+details{border-top:1.5px solid var(--line);padding:4px 0}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:500}
+summary i{font-style:normal;font-weight:700;min-width:3.2em}.good{color:#08734a}.bad{color:#cf2a20}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;min-height:44px}.chk input{width:24px;height:24px;flex:none;margin:0}
+@media(max-width:700px){.deco{display:none}.gates a{padding:12px}.gates a svg{width:46px;height:46px}.gates b{font-size:17px}}
+#cert{display:block;width:100%;max-width:860px;margin:14px auto}
+#who{min-height:48px;border:2px solid var(--ink);border-radius:8px;padding:4px 12px;width:200px}
+svg .q.on{stroke:#ffd02e!important;stroke-width:9px!important}
+.m{color:var(--m);fill:var(--m)}.h{color:var(--h);fill:var(--h)}.v{color:var(--v);fill:var(--v)}.f{color:var(--f);fill:var(--f)}.s{color:var(--s);fill:var(--s)}.e{color:var(--e);fill:var(--e)}.t{color:var(--t);fill:var(--t)}
+.mode{display:grid;grid-template-columns:1fr 1fr;margin-bottom:14px}
+.mode button:first-child{border-radius:8px 0 0 8px}.mode button:last-child{border-radius:0 8px 8px 0;border-left:0}
+.step{border-top:2px solid var(--ink);padding:10px 0 16px}
+.step h3{margin-bottom:6px}
+.clue{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:6px 0;border-bottom:1px solid var(--line);align-items:center}
+.clue em{font-style:normal}
+.clue input,.ans input{width:96px;min-height:44px;border:2px solid var(--ink);border-radius:8px;text-align:right;padding:4px 8px}
+.ok{border-color:#08734a!important;background:#e5f6ec}.no{border-color:#cf2a20!important;background:#fdebe9}
+.fx{font-size:18px;font-weight:700;padding:6px 0;line-height:1.7}
+.ln{padding:3px 0;font-variant-numeric:tabular-nums}
+.res{display:inline-block;background:var(--y);font-size:22px;font-weight:700;padding:4px 14px;border-radius:8px;margin-top:8px}
+.tip{font-size:15px;margin-top:10px;background:var(--soft);border-radius:8px;padding:8px 12px}
+.pick{display:grid;gap:6px;margin-top:6px}.pick button{text-align:left}
+.msg{min-height:1.6em;font-weight:500;margin-top:6px}
+.small{font-size:14px;color:#56515f}
+@media(max-width:400px){.bar{grid-template-columns:6.6em minmax(0,1fr) 5.6em;font-size:14px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<section id="home">
+  <div class="hero">
+  <svg id="coaster" viewBox="0 0 1200 700" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="놀이공원에서 꼭대기에 깃발이 꽂힌 롤러코스터를 달리는 학생들"></svg>
+  <div class="top">
+    <h1>에너지 문제<br>완전 극복</h1>
+    <p>문제가 막막하다면, 내가 직접 문제를 만들어 보자. 조건을 정하면 그림과 식이 눈앞에서 움직인다.</p>
+  </div>
+  </div>
+  <div class="gates"><h2>어느 문제에 도전할까?</h2><div id="gates"></div></div>
+</section>
+
+<section id="lab" hidden>
+  <nav id="nav"></nav>
+  <main>
+    <div id="ctl"></div>
+    <div id="pic">
+      <div id="prob" aria-live="polite"></div>
+      <svg id="scene" viewBox="0 0 560 400" role="img" aria-label="문제 상황 그림"></svg>
+      <div class="play"><button id="play" class="go">움직여 보기</button><input id="pos" type="range" min="0" max="1" step="0.005" aria-label="운동의 진행 정도"></div>
+      <div id="bars"></div>
+      <p class="small">색이 있는 값을 누르면 문장, 그림, 풀이에서 같은 값이 함께 표시됩니다. 움직이는 빠르기는 보기 좋게 조절한 것입니다.</p>
+    </div>
+    <div id="sol"></div>
+  </main>
+</section>
+<section id="types" hidden><nav id="nav2"></nav><main id="typ"></main></section>
+<section id="exam" hidden><nav id="nav3"></nav><main id="exm"></main></section>
+
+<script>
+{
+const $=i=>document.getElementById(i), G=9.8;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- 숫자와 조사 ---------- */
+/* 소수 넷째 자리 안에서 딱 떨어지면 그대로, 아니면 둘째 자리까지 */
+const near=x=>{const f=+x.toFixed(4);if(Math.abs(f-x)<1e-9*Math.max(1,Math.abs(x)))return f;const d=Math.abs(x)>=1||x===0?2:Math.max(2,2-Math.floor(Math.log10(Math.abs(x))));return +x.toFixed(d)};
+const exact=x=>Math.abs(near(x)-x)<1e-7*Math.max(1,Math.abs(x));
+const fmt=x=>x===undefined?'':near(x).toLocaleString('ko-KR',{maximumFractionDigits:6});
+const live=x=>(+x.toFixed(x<1?3:2)).toLocaleString('ko-KR');
+const eq=x=>(exact(x)?'= ':'≈ ')+fmt(x);
+const jo=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-0xAC00;return w+(c>=0&&c<11172&&c%28?a:b)};
+const Q=(k,c,t)=>`<b class="q ${c}" data-q="${k}"><span>${t}</span></b>`;
+
+/* ---------- 영역, 상황, 물체 ---------- */
+const AREAS={
+ pe:{n:'위치 에너지',d:'높은 곳에 있는 물체의 에너지',c:'#0b5fc9',sits:{shelf:'선반 위 물체'}},
+ ke:{n:'운동 에너지',d:'움직이는 물체의 에너지',c:'#cf2a20',sits:{run:'달리는 물체'}},
+ me:{n:'역학적 에너지 전환',d:'떨어지고, 미끄러지고, 흔들릴 때',c:'#7a35b0',sits:{fall:'자유 낙하',slide:'미끄럼틀',swing:'그네',toss:'위로 던지기',coaster:'롤러코스터',drop:'낙하 중 비교'}},
+ work:{n:'일과 에너지 전환',d:'밀고, 들고, 멈출 때',c:'#08734a',sits:{push:'수평으로 밀기',lift:'들어 올리기',brake:'브레이크로 멈추기'}}
+};
+const OBJ={ball:['농구공',.6],apple:['사과',.2],cat:['고양이',4],box:['상자',10],kid:['학생',50],bike:['자전거',60],car:['자동차',1000],cart:['열차',500]};
+const OBJS={shelf:['ball','apple','cat','box'],run:['ball','cat','kid','bike','car'],fall:['ball','apple','box'],slide:['ball','box','kid'],swing:['cat','box','kid'],toss:['ball','apple'],coaster:['cart'],drop:['ball','apple','box'],push:['box','car'],lift:['ball','apple','cat','box'],brake:['bike','car']};
+const FIND={shelf:{E:'위치 에너지',m:'질량',h:'높이'},run:{E:'운동 에너지',m:'질량',v:'속력'},fall:{v:'속력',K:'운동 에너지'},slide:{v:'속력',K:'운동 에너지'},swing:{v:'속력',K:'운동 에너지'},toss:{h:'최고 높이'},coaster:{v:'속력',K:'운동 에너지',X:'두 지점 비교'},drop:{X:'두 에너지 비교',y:'지점의 높이'},push:{v:'속력'},lift:{W:'한 일'},brake:{F:'마찰력'}};
+/* 입력칸: 이름, 단위, 색, 최소, 최대, 간격 */
+const NUM={m:['질량','kg','m',.1,2000,.1],h:['높이','m','h',.1,100,.1],b:['책상 높이','m','h',.1,5,.1],h2:['구하는 지점의 높이','m','h',0,99.9,.1],v:['속력','m/s','v',.1,50,.1],E:['에너지','J','e',.1,1000000,.1],F:['미는 힘','N','f',1,5000,1],s:['이동 거리','m','s',.1,100,.1],hb:['B의 높이','m','h',0,99.9,.1],hc:['C의 높이','m','h',0,99.9,.1],hd:['D의 높이','m','h',0,99.9,.1],n:['운동 ÷ 위치 에너지','배','e',1,9,1],r:['열로 전환된 비율','%','t',1,90,1]};
+const SLIDE={m:{ball:5,apple:2,cat:10,box:50,kid:100,bike:120,car:2000,cart:2000},h:{shelf:10,coaster:50,drop:50,fall:50,slide:20,swing:5,lift:10},v:50,s:50,F:{box:200,bike:500,car:5000}};
+
+const fresh=()=>({
+ pe:{sit:'shelf',find:'E',obj:'ball',m:2,h:3,b:1,ref:0,E:58.8},
+ ke:{sit:'run',find:'E',obj:'bike',m:60,v:5,E:750},
+ me:{sit:'fall',find:'v',obj:'ball',m:1,h:10,h2:0,v:14,air:0,r:20,hb:0,hc:30,hd:17.5,pt:'C',pq:'B',n:3},
+ work:{sit:'push',find:'v',obj:'box',m:10,F:20,s:4,h:2,v:8}});
+const PASS=80; /* 상장 기준 점수 */
+const LV={1:'기본',2:'응용',3:'도전'},LVD={1:'값을 바로 식에 넣는 문제',2:'거꾸로 구하거나 중간 지점을 묻는 문제',3:'비교, 공기 저항, 소수 계산. 빈칸 도전에서 색 단서도 사라집니다'};
+let S={all:fresh(),mode:'show',lv:1,ex:null,dr:null}, area='me', p=.6, run=0, T={}, sel='';
+const C=()=>S.all[area];
+
+/* 구하는 값이 질량·높이·속력이면 에너지가 주어진 값이 되고, 그 값에서 거꾸로 계산한다 */
+function model(a,c){
+ const o={...c,a};
+ if(a==='pe'){
+  const b=c.ref?c.b:0; o.base=b; o.hr=c.h-b;
+  if(c.find==='E')o.E=G*c.m*o.hr;
+  if(c.find==='m')o.m=c.E/(G*o.hr);
+  if(c.find==='h'){o.hr=c.E/(G*c.m);o.h=o.hr+b}
+  o.ans=c.find==='E'?o.E:c.find==='m'?o.m:o.hr;
+ }
+ if(a==='ke'){
+  if(c.find==='E')o.E=c.m*c.v**2/2;
+  if(c.find==='m')o.m=2*c.E/c.v**2;
+  if(c.find==='v')o.v=Math.sqrt(2*c.E/c.m);
+  o.ans=o[c.find];
+ }
+ if(a==='me'){
+  /* 여러 지점 비교 상황은 공기 저항과 마찰을 무시한다 */
+  const many=c.sit==='coaster'||c.sit==='drop'; if(many)o.air=0;
+  const r=o.air?c.r/100:0; o.rr=r;
+  if(c.sit==='coaster'){
+   o.hp=c['h'+c.pt.toLowerCase()];o.hq=c['h'+c.pq.toLowerCase()];
+   o.P1=G*c.m*c.h;o.K=G*c.m*(c.h-o.hp);o.v=Math.sqrt(2*o.K/c.m);
+   o.ans=c.find==='v'?o.v:c.find==='K'?o.K:(c.h-o.hp)/(c.h-o.hq);
+  }
+  else if(c.sit==='drop'){
+   o.P1=o.K=G*c.m*c.h;if(c.find==='y')o.h2=c.h/(c.n+1);
+   o.ans=c.find==='y'?o.h2:(c.h-c.h2)/c.h2;
+  }
+  else if(c.sit==='toss'){o.E0=c.m*c.v**2/2;o.Q=o.E0*r;o.P=o.E0-o.Q;o.h=o.P/(G*c.m);o.ans=o.h}
+  else{o.P1=G*c.m*c.h;o.P2=G*c.m*c.h2;o.D=G*c.m*(c.h-c.h2);o.Q=o.D*r;o.K=o.D-o.Q;o.v=Math.sqrt(2*o.K/c.m);o.ans=c.find==='v'?o.v:o.K}
+ }
+ if(a==='work'){
+  if(c.sit==='push'){o.W=c.F*c.s;o.v=Math.sqrt(2*o.W/c.m);o.ans=o.v}
+  if(c.sit==='lift'){o.F=G*c.m;o.W=o.F*c.h;o.ans=o.W}
+  if(c.sit==='brake'){o.K=c.m*c.v**2/2;o.F=o.K/c.s;o.ans=o.F}
+ }
+ o.unit={E:'J',K:'J',W:'J',m:'kg',h:'m',v:'m/s',F:'N',X:'배',y:'m'}[c.find];
+ o.on=OBJ[c.obj][0];
+ return o;
+}
+
+/* ---------- 문제 문장, 단서, 풀이 ---------- */
+const FX={sum:'역학적 에너지 = 위치 에너지 + 운동 에너지 = 일정',pe:'위치 에너지 = 9.8mh',ke:'운동 에너지 = ½mv²',cons:'감소한 위치 에너지 = 증가한 운동 에너지',loss:'감소한 위치 에너지 = 증가한 운동 에너지 + 열에너지 등',up:'감소한 운동 에너지 = 증가한 위치 에너지',uploss:'감소한 운동 에너지 = 증가한 위치 에너지 + 열에너지 등',push:'물체에 한 일 = 증가한 운동 에너지',lift:'중력에 대해 한 일 = 증가한 위치 에너지',brake:'마찰력이 한 일 = 감소한 운동 에너지'};
+const sq=(v2,v)=>[`v² ${eq(v2)}`,exact(v)?`${fmt(v)} × ${fmt(v)} = ${fmt(v2)}이므로 v = ${fmt(v)} m/s`:`v = √${fmt(v2)} ≈ ${fmt(v)} m/s`];
+function story(o){
+ const n=o.on,M=Q('m','m',fmt(o.m)+' kg'),H=x=>Q('h','h',fmt(x)+' m'),V=Q('v','v',fmt(o.v)+' m/s'),E=Q('E','e',fmt(o.E)+' J');
+ const R={m:{t:`질량이 ${fmt(o.m)} kg`,s:'m',u:'kg',x:o.m,k:'m',c:'m'}};
+ const num=(x,c,k)=>Q(k,c,fmt(x));
+ let text,rows,fx,why,put,calc,tip='',res='';
+ if(o.a==='pe'){
+  const ref=o.ref?'책상 면':'지면', hh=H(o.h), bt=o.ref?` 책상의 높이는 ${Q('b','h',fmt(o.b)+' m')}이다.`:'';
+  const ht=o.ref?`기준면이 책상 면이므로 ${fmt(o.h)} − ${fmt(o.b)}`:`지면(기준면)에서 높이 ${fmt(o.h)} m`;
+  const rh={t:ht,s:'h',u:'m',x:o.hr,k:'h',c:'h'},re={t:`위치 에너지가 ${fmt(o.E)} J`,s:'위치 에너지',u:'J',x:o.E,k:'E',c:'e'};
+  fx='pe';
+  if(o.find==='E'){text=`질량이 ${M}인 ${jo(n,'이','가')} 지면에서 높이 ${hh}인 선반 위에 놓여 있다.${bt} <b>${ref}</b>을 기준면으로 할 때 ${n}의 <b>위치 에너지</b>는 몇 J인가?`;rows=[R.m,rh];why='높은 곳에 가만히 있는 물체이므로 위치 에너지 식을 쓴다.';put=`9.8 × ${num(o.m,'m','m')} × ${num(o.hr,'h','h')}`;calc=[`위치 에너지 ${eq(o.E)} J`]}
+  if(o.find==='m'){text=`지면에서 높이 ${hh}인 선반 위에 ${jo(n,'이','가')} 놓여 있다.${bt} <b>${ref}</b>을 기준면으로 할 때 위치 에너지가 ${E}이다. ${n}의 <b>질량</b>은 몇 kg인가?`;rows=[re,rh];why='위치 에너지와 높이를 알고 있다. 같은 식에서 모르는 m만 남긴다.';put=`${num(o.E,'e','E')} = 9.8 × m × ${num(o.hr,'h','h')}`;calc=[`m = ${fmt(o.E)} ÷ (9.8 × ${fmt(o.hr)})`,`m ${eq(o.m)} kg`]}
+  if(o.find==='h'){text=`질량이 ${M}인 ${jo(n,'이','가')} 선반 위에 놓여 있다.${bt} <b>${ref}</b>을 기준면으로 할 때 위치 에너지가 ${E}이다. ${n}의 <b>${ref}에서의 높이</b>는 몇 m인가?`;rows=[re,R.m];why='위치 에너지와 질량을 알고 있다. 같은 식에서 모르는 h만 남긴다.';put=`${num(o.E,'e','E')} = 9.8 × ${num(o.m,'m','m')} × h`;calc=[`h = ${fmt(o.E)} ÷ (9.8 × ${fmt(o.m)})`,`h ${eq(o.hr)} m`]}
+  tip=o.ref?'h는 항상 기준면에서 잰 높이입니다. 지면에서 잰 높이를 그대로 넣지 않도록 주의하세요.':'기준면을 책상 면으로 바꾸면 h가 어떻게 달라지는지 확인해 보세요.';
+ }
+ if(o.a==='ke'){
+  const rv={t:`속력 ${fmt(o.v)} m/s`,s:'v',u:'m/s',x:o.v,k:'v',c:'v'},re={t:`운동 에너지가 ${fmt(o.E)} J`,s:'운동 에너지',u:'J',x:o.E,k:'E',c:'e'};
+  fx='ke';tip='속력은 제곱합니다. 속력이 2배가 되면 운동 에너지는 4배가 됩니다.';
+  if(o.find==='E'){text=`질량이 ${M}인 ${jo(n,'이','가')} ${V}의 속력으로 운동하고 있다. ${n}의 <b>운동 에너지</b>는 몇 J인가?`;rows=[R.m,rv];why='움직이는 물체이므로 운동 에너지 식을 쓴다.';put=`½ × ${num(o.m,'m','m')} × ${num(o.v,'v','v')}²`;calc=[`½ × ${fmt(o.m)} × ${fmt(o.v**2)}`,`운동 에너지 ${eq(o.E)} J`]}
+  if(o.find==='m'){text=`${V}의 속력으로 운동하는 ${n}의 운동 에너지가 ${E}이다. ${n}의 <b>질량</b>은 몇 kg인가?`;rows=[re,rv];why='운동 에너지와 속력을 알고 있다. 같은 식에서 모르는 m만 남긴다.';put=`${num(o.E,'e','E')} = ½ × m × ${num(o.v,'v','v')}²`;calc=[`m = 2 × ${fmt(o.E)} ÷ ${fmt(o.v**2)}`,`m ${eq(o.m)} kg`]}
+  if(o.find==='v'){text=`질량이 ${M}인 ${n}의 운동 에너지가 ${E}이다. ${n}의 <b>속력</b>은 몇 m/s인가?`;rows=[re,R.m];why='운동 에너지와 질량을 알고 있다. 같은 식에서 v²을 먼저 구한다.';put=`${num(o.E,'e','E')} = ½ × ${num(o.m,'m','m')} × v²`;calc=[`v² = 2 × ${fmt(o.E)} ÷ ${fmt(o.m)}`,...sq(o.v**2,o.v)]}
+ }
+ if(o.sit==='coaster'){
+  const at=(z,k)=>Q(k,'h',fmt(z)+' m'),P=o.pt,Z=o.pq,kp='h'+P.toLowerCase(),kq='h'+Z.toLowerCase();
+  const rh=(L,z,k)=>({t:`${L} 지점의 높이 ${fmt(z)} m`,s:L+'의 높이',u:'m',x:z,k,c:'h'}),v0={t:'‘정지 상태에서 출발’',s:'처음 v',u:'m/s',x:0,k:'v0',c:'v'};
+  const diff=(z,k)=>`(${num(o.h,'h','h')} − ${num(z,'h',k)})`;
+  text=`질량이 ${M}인 열차가 높이 ${H(o.h)}인 A 지점에서 정지 상태에서 출발하여 B, C, D 지점을 차례로 지난다. B, C, D 지점의 높이는 각각 ${at(o.hb,'hb')}, ${at(o.hc,'hc')}, ${at(o.hd,'hd')}이다. ${o.find==='X'?`<b>${P} 지점에서의 운동 에너지는 ${Z} 지점에서의 몇 배</b>인가?`:`<b>${P} 지점</b>을 지나는 순간 열차의 <b>${o.find==='v'?'속력</b>은 몇 m/s':'운동 에너지</b>는 몇 J'}인가?`} (단, 마찰과 공기 저항은 무시한다.)`;
+  fx='cons';
+  if(o.find==='X'){
+   rows=[rh('A',o.h,'h'),v0,rh(P,o.hp,kp),rh(Z,o.hq,kq)];
+   why=`A에서 정지해 있었으므로 각 지점의 운동 에너지는 A에서부터 감소한 위치 에너지와 같다. 9.8과 m은 두 지점에 똑같이 있으므로 낮아진 높이만 비교한다.`;
+   put=`${diff(o.hp,kp)} ÷ ${diff(o.hq,kq)}`;
+   calc=[`A에서 ${P}까지 낮아진 높이 ${eq(o.h-o.hp)} m`,`A에서 ${Z}까지 낮아진 높이 ${eq(o.h-o.hq)} m`,`${fmt(o.h-o.hp)} ÷ ${fmt(o.h-o.hq)} ${eq(o.ans)}`];
+   res=`${P}의 운동 에너지는 ${Z}의 ${exact(o.ans)?'':'약 '}${fmt(o.ans)}배`;
+   tip='높이의 비가 아니라 낮아진 높이의 비입니다. 가장 낮은 지점에서 운동 에너지와 속력이 가장 큽니다.';
+  }else{
+   rows=[R.m,rh('A',o.h,'h'),v0,rh(P,o.hp,kp)];
+   why=`A와 ${P} 두 지점만 비교한다. A에서 ${P}까지 감소한 위치 에너지가 ${P}에서의 운동 에너지가 된다.`;
+   put=`9.8 × ${num(o.m,'m','m')} × ${diff(o.hp,kp)} = ${o.find==='v'?`½ × ${num(o.m,'m','m')} × v²`:'운동 에너지'}`;
+   calc=[`감소한 위치 에너지 ${eq(o.K)} J`,`${P} 지점의 운동 에너지 ${eq(o.K)} J`];
+   if(o.find==='v')calc.push(`v² = 2 × ${fmt(o.K)} ÷ ${fmt(o.m)}`,...sq(o.v**2,o.v));
+   tip='중간에 지나는 다른 지점의 높이는 계산에 필요하지 않습니다. 처음 지점과 구하는 지점만 보면 됩니다.';
+  }
+ }
+ else if(o.sit==='drop'){
+  const rH={t:`처음 높이 ${fmt(o.h)} m`,s:'처음 h',u:'m',x:o.h,k:'h',c:'h'},v0={t:'‘가만히 놓았다’',s:'처음 v',u:'m/s',x:0,k:'v0',c:'v'};
+  const st=`지면에서 높이 ${H(o.h)}인 곳에서 질량이 ${M}인 ${jo(n,'을','를')} 가만히 놓았다.`,end='(단, 지면을 기준면으로 하고, 공기 저항은 무시한다.)';
+  if(o.find==='X'){
+   text=`${st} 높이가 ${Q('h2','h',fmt(o.h2)+' m')}인 지점을 지나는 순간 ${n}의 <b>운동 에너지는 위치 에너지의 몇 배</b>인가? ${end}`;
+   rows=[rH,v0,{t:`지나는 지점의 높이 ${fmt(o.h2)} m`,s:'나중 h',u:'m',x:o.h2,k:'h2',c:'h'}];fx='cons';
+   why='운동 에너지는 낮아진 높이에, 위치 에너지는 남은 높이에 비례한다. 9.8과 m은 똑같이 있으므로 높이만 비교한다.';
+   put=`(${num(o.h,'h','h')} − ${num(o.h2,'h','h2')}) ÷ ${num(o.h2,'h','h2')}`;
+   calc=[`낮아진 높이 ${eq(o.h-o.h2)} m`,`운동 에너지 : 위치 에너지 = ${fmt(o.h-o.h2)} : ${fmt(o.h2)}`,`${fmt(o.h-o.h2)} ÷ ${fmt(o.h2)} ${eq(o.ans)}`];
+   res=`운동 에너지는 위치 에너지의 ${exact(o.ans)?'':'약 '}${fmt(o.ans)}배`;
+   tip='낮아진 높이는 운동 에너지, 남은 높이는 위치 에너지라고 생각하면 그림만 보고도 비를 알 수 있습니다.';
+  }else{
+   const same=o.n===1;
+   text=`${st} ${n}의 운동 에너지가 위치 에너지${same?`와 ${Q('n','e','같아지는')}`:`의 ${Q('n','e',fmt(o.n)+'배')}가 되는`} 지점의 <b>지면에서의 높이</b>는 몇 m인가? ${end}`;
+   rows=[rH,v0,{t:same?'운동 에너지와 위치 에너지가 같다':`운동 에너지가 위치 에너지의 ${fmt(o.n)}배`,s:'운동 ÷ 위치',u:'배',x:o.n,k:'n',c:'e'}];fx='sum';
+   why=`운동 에너지가 위치 에너지의 ${fmt(o.n)}배이면, 둘을 합한 역학적 에너지는 위치 에너지의 (${fmt(o.n)} + 1)배이다. 이 값은 처음 위치 에너지와 같다.`;
+   put=`9.8 × ${num(o.m,'m','m')} × ${num(o.h,'h','h')} = (${num(o.n,'e','n')} + 1) × 9.8 × ${num(o.m,'m','m')} × h`;
+   calc=[`${fmt(o.h)} = ${fmt(o.n+1)} × h`,`h = ${fmt(o.h)} ÷ ${fmt(o.n+1)}`,`h ${eq(o.h2)} m`];
+   tip='양쪽의 9.8과 m이 지워지므로 질량을 바꿔도 답은 같습니다.';
+  }
+ }
+ else if(o.a==='me'){
+  const fr=o.sit==='slide'?'마찰과 공기 저항':'공기 저항';
+  const rq={t:`${o.r}%가 열에너지 등으로 전환`,s:'전환 비율',u:'%',x:o.r,k:'r',c:'t'};
+  if(o.sit==='toss'){
+   const air=o.air?`올라가는 동안 처음 운동 에너지의 ${Q('r','t',o.r+'%')}가 공기 저항 때문에 열에너지 등으로 전환되었다.`:'(단, 공기 저항은 무시한다.)';
+   text=`질량이 ${M}인 ${jo(n,'을','를')} 지면에서 ${V}의 속력으로 똑바로 위로 던졌다. ${air} ${jo(n,'이','가')} 올라가는 <b>최고 높이</b>는 몇 m인가?`;
+   rows=[R.m,{t:`처음 속력 ${fmt(o.v)} m/s`,s:'처음 v',u:'m/s',x:o.v,k:'v',c:'v'},{t:'‘최고 높이’에서는 잠깐 멈춘다',s:'최고점 v',u:'m/s',x:0,k:'v0',c:'v'}];if(o.air)rows.push(rq);
+   fx=o.air?'uploss':'up';why='올라갈수록 느려진다. 운동 에너지가 위치 에너지로 전환된다.';
+   put=`½ × ${num(o.m,'m','m')} × ${num(o.v,'v','v')}² = 9.8 × ${num(o.m,'m','m')} × h${o.air?' + 열에너지 등':''}`;
+   calc=[`처음 운동 에너지 ${eq(o.E0)} J`];if(o.air)calc.push(`열에너지 등 = ${fmt(o.E0)} × ${fmt(o.rr)} ${eq(o.Q)} J`,`최고점 위치 에너지 ${eq(o.P)} J`);
+   calc.push(`h = ${fmt(o.P)} ÷ (9.8 × ${fmt(o.m)})`,`h ${eq(o.h)} m`);
+  }else{
+   const B=o.h2?`높이가 ${Q('h2','h',fmt(o.h2)+' m')}인 지점을 지나는 순간`:{fall:'지면에 도달하는 순간',slide:'지면에 도달하는 순간',swing:'가장 낮은 지점을 지나는 순간'}[o.sit];
+   const st={fall:`지면에서 높이 ${H(o.h)}인 곳에서 질량이 ${M}인 ${jo(n,'을','를')} 가만히 놓았다.`,slide:`지면에서 높이 ${H(o.h)}인 미끄럼틀 꼭대기에서 질량이 ${M}인 ${jo(n,'이','가')} 정지 상태에서 출발하였다.`,swing:`질량이 ${M}인 ${jo(n,'이','가')} 그네를 타고 가장 낮은 지점보다 ${H(o.h)} 높은 곳에서 정지 상태로 출발하였다.`}[o.sit];
+   const air=o.air?`내려오는 동안 감소한 위치 에너지의 ${Q('r','t',o.r+'%')}가 ${fr} 때문에 열에너지 등으로 전환되었다.`:`(단, ${jo(fr,'은','는')} 무시한다.)`;
+   text=`${st} ${air} ${B} ${n}의 <b>${o.find==='v'?'속력':'운동 에너지'}</b>${o.find==='v'?'은 몇 m/s':'는 몇 J'}인가?`;
+   rows=[R.m,{t:`처음 높이 ${fmt(o.h)} m`,s:'처음 h',u:'m',x:o.h,k:'h',c:'h'},{t:o.sit==='fall'?'‘가만히 놓았다’':'‘정지 상태에서 출발’',s:'처음 v',u:'m/s',x:0,k:'v0',c:'v'},{t:o.h2?`구하는 지점의 높이 ${fmt(o.h2)} m`:o.sit==='swing'?'‘가장 낮은 지점’이 기준면':'‘지면에 도달’',s:'나중 h',u:'m',x:o.h2,k:'h2',c:'h'}];if(o.air)rows.push(rq);
+   fx=o.air?'loss':'cons';why='내려올수록 높이는 낮아지고 속력은 빨라진다. 위치 에너지가 운동 에너지로 전환된다.';
+   const dh=o.h2?`(${num(o.h,'h','h')} − ${num(o.h2,'h','h2')})`:num(o.h,'h','h');
+   put=`9.8 × ${num(o.m,'m','m')} × ${dh} = ${o.find==='v'?`½ × ${num(o.m,'m','m')} × v²`:'운동 에너지'}${o.air?' + 열에너지 등':''}`;
+   calc=[`감소한 위치 에너지 ${eq(o.D)} J`];if(o.air)calc.push(`열에너지 등 = ${fmt(o.D)} × ${fmt(o.rr)} ${eq(o.Q)} J`);
+   calc.push(`${B.replace(/<[^>]+>/g,'')}의 운동 에너지 ${eq(o.K)} J`);
+   if(o.find==='v')calc.push(`v² = 2 × ${fmt(o.K)} ÷ ${fmt(o.m)}`,...sq(o.v**2,o.v));
+  }
+  tip=o.air?'역학적 에너지는 줄었지만, 줄어든 만큼 열에너지 등으로 바뀌었습니다.':o.find==='K'?'질량이 2배면 운동 에너지도 2배가 됩니다. 질량을 바꿔 확인해 보세요.':'양쪽에 모두 질량이 있으므로 m은 지워집니다. 질량을 바꿔도 답이 그대로인지 확인해 보세요.';
+ }
+ if(o.a==='work'){
+  const Sx=Q('s','s',fmt(o.s)+' m'),rs={t:`이동 거리 ${fmt(o.s)} m`,s:'s',u:'m',x:o.s,k:'s',c:'s'};
+  if(o.sit==='push'){text=`마찰이 없는 수평면에 정지해 있는 질량 ${M}인 ${jo(n,'을','를')} ${Q('F','f',fmt(o.F)+' N')}의 일정한 힘으로 ${Sx} 밀었다. 이 순간 ${n}의 <b>속력</b>은 몇 m/s인가? (단, 공기 저항은 무시한다.)`;
+   rows=[R.m,{t:`미는 힘 ${fmt(o.F)} N`,s:'힘',u:'N',x:o.F,k:'F',c:'f'},rs,{t:'‘정지해 있는’',s:'처음 v',u:'m/s',x:0,k:'v0',c:'v'}];fx='push';why='힘을 준 방향으로 움직였다. 한 일이 모두 운동 에너지로 전환된다.';
+   put=`${num(o.F,'f','F')} × ${num(o.s,'s','s')} = ½ × ${num(o.m,'m','m')} × v²`;calc=[`한 일 = 힘 × 이동 거리 ${eq(o.W)} J`,`v² = 2 × ${fmt(o.W)} ÷ ${fmt(o.m)}`,...sq(o.v**2,o.v)];tip='일(J) = 힘(N) × 이동 거리(m). 먼저 한 일을 구하면 길이 보입니다.'}
+  if(o.sit==='lift'){text=`지면에 놓인 질량 ${M}인 ${jo(n,'을','를')} 높이 ${H(o.h)}까지 천천히 들어 올렸다. 이때 중력에 대해 <b>한 일</b>은 몇 J인가?`;
+   rows=[R.m,{t:`들어 올린 높이 ${fmt(o.h)} m`,s:'h',u:'m',x:o.h,k:'h',c:'h'},{t:`드는 힘 = 무게 = 9.8 × ${fmt(o.m)}`,s:'힘',u:'N',x:o.F,k:'F',c:'f'}];fx='lift';why='천천히 들어 올리는 힘은 물체의 무게와 같다. 한 일은 위치 에너지로 전환된다.';
+   put=`9.8 × ${num(o.m,'m','m')} × ${num(o.h,'h','h')}`;calc=[`무게 ${eq(o.F)} N`,`한 일 ${eq(o.W)} J`,`증가한 위치 에너지도 ${fmt(o.W)} J`];tip='힘이 문제에 없어도 질량이 있으면 무게(9.8 × 질량)를 구할 수 있습니다.'}
+  if(o.sit==='brake'){text=`질량이 ${M}인 ${jo(n,'이','가')} ${V}의 속력으로 달리다가 브레이크를 잡았더니 ${Sx} 이동한 후 정지하였다. ${n}에 작용한 <b>마찰력</b>의 크기는 몇 N인가? (단, 마찰력은 일정하고 공기 저항은 무시한다.)`;
+   rows=[R.m,{t:`브레이크를 잡은 순간 ${fmt(o.v)} m/s`,s:'처음 v',u:'m/s',x:o.v,k:'v',c:'v'},{t:'‘정지하였다’',s:'나중 v',u:'m/s',x:0,k:'v0',c:'v'},rs];fx='brake';why='마찰력이 한 일만큼 운동 에너지가 줄어 멈춘다.';
+   put=`마찰력 × ${num(o.s,'s','s')} = ½ × ${num(o.m,'m','m')} × ${num(o.v,'v','v')}²`;calc=[`감소한 운동 에너지 ${eq(o.K)} J`,`마찰력 = ${fmt(o.K)} ÷ ${fmt(o.s)}`,`마찰력 ${eq(o.F)} N`];tip='속력을 2배로 바꿔 보세요. 같은 거리에서 멈추려면 마찰력이 4배 필요합니다.'}
+ }
+ return{text,rows,fx,why,put,calc,tip,res};
+}
+
+/* ---------- 그림 재료 ---------- */
+const lin=(i,a,b,h)=>`<linearGradient id="${i}" x1="0" y1="0" x2="${h?1:0}" y2="${h?0:1}"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const rad=(i,...c)=>`<radialGradient id="${i}" cx=".36" cy=".3" r=".78">${c.map((x,j)=>`<stop offset="${j/(c.length-1)}" stop-color="${x}"/>`).join('')}</radialGradient>`;
+$('defs').innerHTML=lin('gSky','#3fa4ec','#dff5ff')+lin('gNight','#0d56aa','#8fdcff')+lin('gHillA','#b7dfe0','#8cc7bd')+lin('gHillB','#8fcf7c','#58a556')+lin('gGrass','#7fc956','#4b9638')+lin('gFur','#ffcb7d','#dd8830')+lin('gBoxF','#ecc08a','#c98f50')+lin('gBoxS','#a8713a','#85532a')+lin('gShirt','#45c79a','#1b7c5c')+lin('gJean','#4f82d6','#28498a')+lin('gRed','#ff6350','#b5130e')+lin('gBlue','#48a0ff','#0a49a5')+lin('gGlass','#f0fcff','#7fbfde')+lin('gMetal','#f6f8fc','#97a1b4')+lin('gDark','#56566c','#1f1e30')+lin('gWood','#d79c5d','#96602c')+lin('gWall','#fff3dd','#f5d9ad')+lin('gFloor','#d8a46c','#a46c38')+lin('gRoad','#6d7180','#464956')+lin('gIce','#f4fcff','#aedcef')+lin('gBld','#fadfb4','#e3b37b')+lin('gTree','#7ecb5a','#2f7d3a')
++rad('gBall','#ffc48a','#f0802b','#a63f08')+rad('gApple','#ff9c85','#e0322a','#8c0d0d')+rad('gSkin','#ffe7cf','#f2b78f')+rad('gGold','#fff3b0','#f2b92f','#a96b08')+rad('gTire','#5c5c70','#191827');
+const cloud=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-46 10A18 18 0 0 1-32-14A25 25 0 0 1 12-24A21 21 0 0 1 40-8A12 12 0 0 1 44 12Q0 20-46 10" fill="#fff"/><path d="M-46 10Q0 2 50 2A12 12 0 0 1 44 12Q0 20-46 10" fill="#cfe7f6"/></g>`;
+const tree=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cy="2" rx="24" ry="5" fill="#14202e" opacity=".22"/><path d="M-5 2L-3-34H4L6 2Z" fill="#7a4d26"/><circle cx="-13" cy="-38" r="17" fill="#2f7d3a"/><circle cx="14" cy="-40" r="18" fill="#3b8f43"/><circle cy="-56" r="23" fill="url(#gTree)"/><circle cx="-8" cy="-64" r="8" fill="#a9e283" opacity=".6"/></g>`;
+const tuft=x=>`<path d="M${x} 362q-2-9-6-11M${x} 362q0-10 1-14M${x} 362q3-8 7-10" stroke="#3c8230" stroke-width="2" fill="none"/>`;
+const sun=(x,y)=>`<circle cx="${x}" cy="${y}" r="46" fill="#fff7c9" opacity=".35"/><circle cx="${x}" cy="${y}" r="27" fill="#ffe56b"/>`;
+const BG={
+park:`<rect width="560" height="400" fill="url(#gSky)"/>${sun(508,46)}${cloud(330,48,.9)}${cloud(440,120,.6)}<path d="M0 300Q70 210 150 270T300 240T450 262T560 220V352H0Z" fill="url(#gHillA)"/><path d="M0 322Q120 270 240 312T470 300T560 306V352H0Z" fill="url(#gHillB)"/>${tree(524,346,.8)}${tree(486,344,.55)}<rect y="346" width="560" height="54" fill="url(#gGrass)"/><path d="M0 348H560" stroke="#b6ec8c" stroke-width="4"/>${[26,175,262,318,452,540].map(tuft).join('')}`,
+road:`<rect width="560" height="400" fill="url(#gSky)"/>${sun(60,52)}${cloud(210,56,.9)}${cloud(430,90,.7)}<g fill="#a7cfe6">${[[0,90,46],[40,130,40],[86,80,54],[150,120,44],[200,70,50],[256,140,40],[300,96,52],[360,126,42],[408,76,50],[462,112,44],[510,90,50]].map(([x,h,w])=>`<path d="M${x} 296v-${h}h${w}v${h}z"/>`).join('')}</g><path d="M0 296V262Q140 236 280 258T560 250V296Z" fill="url(#gHillB)"/>${[40,160,300,440,530].map((x,i)=>tree(x,292,i%2?.62:.8)).join('')}<rect y="288" width="560" height="14" fill="#e9e4da"/><rect y="300" width="560" height="100" fill="url(#gRoad)"/><path d="M0 301H560" stroke="#fff" stroke-width="3"/><path d="M0 391H560" stroke="#ffd02e" stroke-width="5" stroke-dasharray="36 22"/>`,
+ice:`<rect width="560" height="400" fill="url(#gWall)"/><g fill="url(#gGlass)" stroke="#fff" stroke-width="6">${[30,165,300,435].map(x=>`<rect x="${x}" y="36" width="96" height="104" rx="4"/>`).join('')}</g><path d="M0 196H560V300H0Z" fill="#f7fbff"/><path d="M0 196H560" stroke="#cf2a20" stroke-width="10"/><path d="M0 282H560" stroke="#0b5fc9" stroke-width="8"/><path d="M70 200V300M210 200V300M350 200V300M490 200V300" stroke="#c9d9e6" stroke-width="3"/><rect y="300" width="560" height="100" fill="url(#gIce)"/><path d="M0 301H560" stroke="#fff" stroke-width="4"/><path d="M30 392L90 380M240 394L330 384M470 322L540 316M20 324L70 319" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`,
+room:`<rect width="560" height="400" fill="url(#gWall)"/><g opacity=".5" fill="#f0cb95">${[60,180,300,420,540].map(x=>`<rect x="${x-9}" width="18" height="340"/>`).join('')}</g><rect x="44" y="40" width="112" height="112" rx="4" fill="#fff"/><rect x="52" y="48" width="96" height="96" fill="url(#gSky)"/>${cloud(104,92,.55)}<path d="M100 48V144M52 96H148" stroke="#fff" stroke-width="6"/><path d="M36 154H164V163H36Z" fill="#d9b07c"/><rect y="334" width="560" height="14" fill="#fffaf0"/><rect y="348" width="560" height="52" fill="url(#gFloor)"/><path d="M0 349H560M0 372H560M90 349V372M260 349V372M430 349V372M170 372V400M350 372V400M510 372V400" stroke="#8a5a2e" stroke-width="2" opacity=".6"/>`,
+hall:`<rect width="560" height="400" fill="#dfe8f2"/><path d="M0 0H560V210H0Z" fill="#eef4fa"/><g fill="url(#gGlass)" stroke="#9fb3c9" stroke-width="5">${[20,420].map(x=>`<rect x="${x}" y="50" width="118" height="86"/><path d="M${x+59} 50v86"/>`).join('')}</g><path d="M0 210H560" stroke="#b9c8d8" stroke-width="5"/><path d="M0 348V270H64V348M14 270V222H64V270" fill="#c98f50" stroke="#85532a" stroke-width="3"/><rect y="348" width="560" height="52" fill="#9aa7b6"/><path d="M0 349H560" stroke="#6c7a8b" stroke-width="3"/><path d="M0 394L30 364H62L32 394ZM92 394L122 364H154L124 394ZM184 394L214 364H246L216 394ZM276 394L306 364H338L308 394ZM368 394L398 364H430L400 394ZM460 394L490 364H522L492 394Z" fill="#ffd02e"/>`};
+
+/* ---------- 물체 그림: 바닥 가운데가 (0,0) ---------- */
+const wheel=(x,r)=>`<circle cx="${x}" cy="${-r}" r="${r}" fill="url(#gTire)"/><circle cx="${x}" cy="${-r}" r="${r*.56}" fill="url(#gMetal)"/><circle cx="${x}" cy="${-r}" r="${r*.2}" fill="#4a4a5e"/>`;
+const face=(x,y,r,hair='#33231d')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#gSkin)"/><path d="M${x-r} ${y+1}Q${x-r*1.15} ${y-r*1.3} ${x} ${y-r*1.25}T${x+r} ${y+1}Q${x+r*.75} ${y-r*.55} ${x+r*.1} ${y-r*.55}T${x-r} ${y+1}" fill="${hair}"/><circle cx="${x-r*.3}" cy="${y+r*.12}" r="${r*.12}" fill="#1d1a2e"/><circle cx="${x+r*.45}" cy="${y+r*.12}" r="${r*.12}" fill="#1d1a2e"/><path d="M${x-r*.2} ${y+r*.45}Q${x+r*.1} ${y+r*.78} ${x+r*.42} ${y+r*.45}" stroke="#a63a2a" stroke-width="${r*.15}" fill="none" stroke-linecap="round"/>`;
+const ART={
+ball:'<circle cy="-21" r="21" fill="url(#gBall)"/><path d="M-21-21Q0-16 21-21M0-42Q5-21 0 0M-15-36Q-4-21-15-6M15-36Q4-21 15-6" stroke="#5c2608" stroke-width="1.8" fill="none"/><ellipse cx="-8" cy="-33" rx="6" ry="3.5" fill="#fff" opacity=".55" transform="rotate(-32 -8 -33)"/>',
+apple:'<path d="M0-34C-9-41-22-36-21-20-20-7-10 1 0-2 10 1 20-7 21-20 22-36 9-41 0-34Z" fill="url(#gApple)"/><path d="M-5-34Q0-30 6-34" stroke="#7c0d0d" stroke-width="2" fill="none"/><path d="M0-33Q0-42 5-47" stroke="#5c3a17" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M4-41Q12-52 23-45Q15-35 4-41" fill="url(#gTree)"/><path d="M5-41L18-45" stroke="#d3f2b8" stroke-width="1.2"/><ellipse cx="-11" cy="-27" rx="3.5" ry="6" fill="#fff" opacity=".6" transform="rotate(24 -11 -27)"/>',
+cat:'<path d="M14-5Q34-6 30-24Q28-33 23-31" stroke="url(#gFur)" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-15 0Q-21-26 0-30Q21-26 16 0Z" fill="url(#gFur)"/><ellipse cy="-9" rx="8" ry="9" fill="#fff4e0"/><path d="M-9 0v-7M9 0v-7" stroke="#c8792a" stroke-width="2"/><ellipse cx="-9" cy="-2" rx="6" ry="3.4" fill="#fff4e0"/><ellipse cx="9" cy="-2" rx="6" ry="3.4" fill="#fff4e0"/><path d="M-17-36L-16-55-5-47H5L16-55 17-36Q16-22 0-22T-17-36" fill="url(#gFur)"/><path d="M-13-45L-13-50-8-46ZM13-45L13-50 8-46Z" fill="#f59a92"/><path d="M0-47V-41M-5-46V-42M5-46V-42M19-16L13-15M18-10L13-10" stroke="#b9691c" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="-6.5" cy="-36" rx="2.8" ry="3.6" fill="#1d1a2e"/><ellipse cx="6.5" cy="-36" rx="2.8" ry="3.6" fill="#1d1a2e"/><circle cx="-5.6" cy="-37.5" r="1" fill="#fff"/><circle cx="7.4" cy="-37.5" r="1" fill="#fff"/><ellipse cy="-29" rx="6" ry="4" fill="#fff4e0"/><path d="M-2.4-32H2.4L0-29.5Z" fill="#d85a55"/><path d="M-19-31L-9-30M-18-26L-9-28M19-31L9-30M18-26L9-28" stroke="#8a5a2e" stroke-width="1"/>',
+box:'<path d="M-26-34L-16-44H28L18-34Z" fill="#f6d8ab"/><path d="M18-34L28-44V-9L18 0Z" fill="url(#gBoxS)"/><path d="M-26-34H18V0H-26Z" fill="url(#gBoxF)"/><path d="M-9-34L1-44H10L0-34V-22H-9Z" fill="#fff1d2" opacity=".85"/><path d="M-26-34H18V0" stroke="#fbe6c6" stroke-width="1.5" fill="none"/><path d="M-20-7v-8m-3 3l3-4 3 4M-11-7v-8m-3 3l3-4 3 4" stroke="#85532a" stroke-width="2" fill="none"/>',
+kid:`<path d="M-7-24L-8-4M7-24L8-4" stroke="url(#gJean)" stroke-width="10"/><path d="M-9-26H9V-16H-9Z" fill="#3561ab"/><path d="M-15 0Q-15-6-8-6H-3V0ZM3 0V-6H9Q16-5 16 0Z" fill="#cf2a20"/><path d="M-12-42L-18-26M12-42L18-26" stroke="#f2b78f" stroke-width="5.5" stroke-linecap="round"/><path d="M-13-38Q-13-46 0-46T13-38L11-20H-11Z" fill="url(#gShirt)"/><path d="M-13-38L-16-32M13-38L16-32" stroke="#1b7c5c" stroke-width="8" stroke-linecap="round"/>${face(0,-57,12)}`,
+sit:`<path d="M-4-7H14L24 2" stroke="#3561ab" stroke-width="10" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M19 0L31 2 29 8 18 6Z" fill="#cf2a20"/><path d="M-11-25Q-10-31 0-31T10-25L8-3H-10Z" fill="url(#gShirt)"/><path d="M4-25L17-20" stroke="#1b7c5c" stroke-width="6" stroke-linecap="round"/><circle cx="19" cy="-20" r="3.5" fill="#f2b78f"/>${face(1,-40,11.5)}`,
+pusher:`<path d="M-4-26L-18-2M-2-26L4-12-4-2" stroke="#3561ab" stroke-width="9" fill="none" stroke-linejoin="round"/><path d="M-25 0L-22-6-13-4-14 0ZM-9 0V-5L1-5 4 0Z" fill="#cf2a20"/><path d="M-9-28L-1-50Q12-52 12-42L4-22Z" fill="url(#gShirt)"/><path d="M6-43L18-33" stroke="#f2b78f" stroke-width="6" stroke-linecap="round"/>${face(6,-60,11)}`,
+bike:`<g fill="none" stroke="#242336" stroke-width="3.6"><circle cx="-23" cy="-14" r="12.5"/><circle cx="23" cy="-14" r="12.5"/></g><path d="M-23-26V-2M-35-14H-11M-31-22L-15-6M-31-6L-15-22M23-26V-2M35-14H11M15-22L31-6M15-6L31-22" stroke="#aeb7c8" stroke-width="1"/><path d="M-23-14L-9-34H13L0-14H-23M13-38L23-14M-10-38L0-14" stroke="url(#gRed)" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="M-16-39H-4M10-41H19Q22-40 20-36" stroke="#242336" stroke-width="4" fill="none" stroke-linecap="round"/><circle cy="-14" r="4.5" fill="url(#gMetal)"/><path d="M-9-41L6-28 1-10" stroke="#3561ab" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="M-3-8H8" stroke="#cf2a20" stroke-width="6" stroke-linecap="round"/><path d="M-10-42L1-60" stroke="url(#gShirt)" stroke-width="14" stroke-linecap="round"/><path d="M2-57L17-43" stroke="#f2b78f" stroke-width="5" stroke-linecap="round"/>${face(7,-71,9.5)}<path d="M-4-73Q-3-86 8-85T19-74Z" fill="url(#gBlue)"/><path d="M1-82L4-75M8-84V-75" stroke="#bfe0ff" stroke-width="1.6"/>`,
+car:`<path d="M-46-10V-24Q-45-30-30-31L-20-45Q-18-48-13-48H10Q15-48 19-44L30-31Q45-29 47-22V-10Z" fill="url(#gRed)"/><path d="M-23-31L-15-43H-3V-31ZM2-43H10Q13-43 15-41L23-31H2Z" fill="url(#gGlass)"/><path d="M-18-32L-10-43M8-32L14-41" stroke="#fff" stroke-width="2" opacity=".8"/><path d="M-43-25Q0-29 44-25" stroke="#ffb3a6" stroke-width="2" fill="none"/><path d="M-1-31V-12M-9-22h6" stroke="#8f0f0c" stroke-width="1.6"/><path d="M40-25L47-22V-18H39Z" fill="#fff3b0"/><path d="M-46-25h6v6h-6z" fill="#7d0e0b"/><path d="M-47-12H48V-8H-47Z" fill="#3a3a4c"/>${wheel(-26,10.5)}${wheel(26,10.5)}`,
+cart:`<path d="M-20-34L-29-54M-8-34L-1-54M4-31L-2-51M16-31L24-51" stroke="#f2b78f" stroke-width="4.5" stroke-linecap="round"/><path d="M-22-22V-34Q-14-40-6-34V-22ZM2-20V-31Q10-37 18-31V-20Z" fill="url(#gShirt)"/>${face(-14,-45,9)}${face(10,-42,9,'#7a3f1c')}<path d="M-32-29Q-32-9-24-8H22Q38-10 36-27L26-21Q22-26 18-21H0L-3-26H-26L-27-31Z" fill="url(#gBlue)"/><path d="M-29-16H33" stroke="#ffd02e" stroke-width="4"/><path d="M-30-27Q-28-24-4-24" stroke="#b8dcff" stroke-width="2" fill="none"/>${wheel(-17,6.5)}${wheel(18,6.5)}`};
+/* 롤러코스터 레일: 네 지점을 부드럽게 잇고, 낮을수록 빨리 지나가게 시간을 나눈다 */
+const XS={A:70,B:200,C:330,D:470};
+function track(o){
+ const X=Object.values(XS),H=[o.h,o.hb,o.hc,o.hd],Y=z=>350-z/o.h*235,N=200;
+ const at=x=>{const i=x<X[1]?0:x<X[2]?1:2,t=(x-X[i])/(X[i+1]-X[i]);return H[i]+(H[i+1]-H[i])*(1-Math.cos(Math.PI*t))/2};
+ const t=[0];for(let i=1;i<=N;i++){const x=70+i*2;t[i]=t[i-1]+Math.hypot(2,Y(at(x))-Y(at(x-2)))/Math.sqrt((o.h-at(x-1))/o.h*235+6)}
+ return{Y,at,when:k=>t[(XS[k]-70)/2]/t[N],x:q=>{let i=1;while(i<N&&t[i]/t[N]<q)i++;const a=t[i-1]/t[N],b=t[i]/t[N];return 70+2*(i-1+Math.min(1,Math.max(0,(q-a)/(b-a))))}};
+}
+const TALL={cart:54,ball:42,apple:46,cat:52,box:42,kid:70,bike:80,car:46},WIDE={cart:32,ball:24,apple:24,cat:30,box:28,kid:24,bike:38,car:48};
+
+/* ---------- 장면 ---------- */
+const tx=(x,y,k,c,t,a='start')=>`<text x="${x}" y="${y}" class="q ${c}" data-q="${k}" text-anchor="${a}">${t}</text>`;
+const arrow=(x1,y1,x2,y2,c,w=5)=>{const L=Math.hypot(x2-x1,y2-y1);if(L<4)return'';const u=(x2-x1)/L,w2=(y2-y1)/L,hx=x2-u*12,hy=y2-w2*12;return`<path d="M${x1} ${y1}L${hx} ${hy}" stroke="${c}" stroke-width="${w}"/><path d="M${x2} ${y2}L${hx-w2*8} ${hy+u*8}L${hx+w2*8} ${hy-u*8}Z" fill="${c}"/>`};
+const dimV=(x,y1,y2,k,t,c='h')=>`<path d="M${x-9} ${y1}H${x+9}M${x-9} ${y2}H${x+9}M${x} ${y1}V${y2}" stroke="var(--${c})" stroke-width="3"/>`+tx(x+10,(y1+y2)/2+7,k,c,t);
+const dimH=(x1,x2,y,k,t)=>`<path d="M${x1} ${y-8}V${y+8}M${x2} ${y-8}V${y+8}M${x1} ${y}H${x2}" stroke="var(--s)" stroke-width="3"/>`+tx((x1+x2)/2,y+26,k,'s',t,'middle');
+const dash=(x1,x2,y)=>`<path d="M${x1} ${y}H${x2}" stroke="#1d1a2e" stroke-width="2" stroke-dasharray="7 6"/>`;
+const pt=(x,y,t)=>`<text x="${x}" y="${y}" class="e" text-anchor="middle">${t}</text>`;
+
+function draw(){
+ const r=picture(area,C(),p,S.mode==='try');paint($('scene'),r);
+ const mx=r.mx;
+ $('bars').innerHTML=r.bars.map(b=>`<div class="bar"><span>${b[0]}</span><i><u style="width:${b[1]/mx*100}%;background:${b[2]}"></u></i><b>${S.mode==='try'?'? J':live(b[1])+' J'}</b></div>`).join('')+(r.o.sit==='coaster'?'<p class="small">그림 아래의 A, B, C, D를 누르면 열차가 그 지점으로 이동합니다.</p>':'');
+ $('pos').value=p;document.querySelector('.play').hidden=r.o.sit==='shelf';mark();
+}
+/* 배경은 상황이 바뀔 때만 다시 그린다 */
+function paint(svg,r){
+ if(!svg.firstElementChild)svg.innerHTML='<g></g><g></g>';
+ if(svg.dataset.k!==r.place){svg.firstElementChild.innerHTML=BG[r.place];svg.dataset.k=r.place}
+ svg.lastElementChild.innerHTML=r.g;
+}
+const PLACE={shelf:'room',lift:'hall',run:'road',brake:'road',push:'ice'};
+function picture(area,c,p,hide){
+ const o=model(area,c),sit=o.sit,sat=o.obj==='kid'&&(sit==='slide'||sit==='swing'),w=WIDE[o.obj],tall=sat?52:TALL[o.obj];
+ const show=(k,x,u)=>hide&&o.find===k?`? ${u}`:`${fmt(x)} ${u}`;
+ const flat=['run','push','brake'].includes(sit),gy=flat?310:350;
+ let g='';
+ const shade=(x,s=1)=>`<ellipse cx="${x}" cy="${gy+3}" rx="${w*s}" ry="${6*s}" fill="#14202e" opacity="${.3*s}"/>`;
+ const put=(x,y,a=0,op=1)=>`<g transform="translate(${x} ${y}) rotate(${a})" opacity="${op}">${ART[sat?'sit':o.obj]}</g>`;
+ const mass=(x,y)=>tx(x,y-tall-9,'m','m',show('m',o.m,'kg'),'middle');
+ let bars=[];
+ const BP=x=>['위치 에너지',x,'var(--h)'],BK=x=>['운동 에너지',x,'var(--v)'],BQ=x=>['열에너지 등',x,'#8b8694'],BW=(x,n='한 일')=>[n,x,'var(--f)'];
+
+ if(sit==='shelf'){
+  const Y=h=>350-h/o.h*250,y=Y(o.h),yb=Y(o.base);
+  const mid=(y+350)/2;
+  g+=`<rect x="204" y="${y+10}" width="140" height="${340-y}" fill="#6d4420"/><rect x="214" y="${y+16}" width="120" height="${334-y}" fill="#8b5a2c"/><path d="M214 ${mid}H334" stroke="#5a3617" stroke-width="9"/>`;
+  ['#cf2a20','#0b5fc9','#f0b429','#2c8c6a','#7a35b0','#e8772e'].forEach((f,i)=>{const H=Math.min(52,(350-mid)*.7)-i%3*5;g+=`<rect x="${222+i*15}" y="${346-H}" width="13" height="${H}" rx="1.5" fill="${f}"/><path d="M${225+i*15} ${346-H+7}h7" stroke="#fff" stroke-width="2" opacity=".7"/>`});
+  g+=`<rect x="192" y="${y}" width="164" height="12" rx="3" fill="url(#gWood)"/><rect x="192" y="${y}" width="164" height="3" rx="1.5" fill="#f0c48c"/><ellipse cx="262" cy="${y+2}" rx="${w}" ry="4" opacity=".28"/>`;
+  if(o.ref)g+=`<path d="M52 ${yb+8}V350M152 ${yb+8}V350" stroke="#96602c" stroke-width="10"/><rect x="36" y="${yb}" width="132" height="12" rx="3" fill="url(#gWood)"/><rect x="36" y="${yb}" width="132" height="3" rx="1.5" fill="#f0c48c"/>`;
+  g+=dash(20,540,yb)+`<text x="24" y="${o.ref?yb-10:378}" class="e">기준면</text>`;
+  if(o.ref)g+=dimV(490,350,yb,'b',fmt(o.b)+' m');
+  g+=(hide&&o.ref&&o.find!=='h'?dimV(400,y,350,'H',fmt(o.h)+' m'):dimV(400,y,yb,'h',show('h',o.hr,'m')))+put(262,y)+mass(262,y);
+  bars=[BP(o.E)];
+ }
+ if(sit==='run'){
+  const x=80+p*300;g+=[0,1,2].map(i=>`<path d="M${x-w-12-i*6} ${gy-14-i*14}h-${30-i*6}" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>`).join('')+shade(x)+put(x,gy)+mass(x,gy)+arrow(x+w+4,gy-22,x+w+70,gy-22,'var(--v)')+tx(x+w+6,gy-38,'v','v',show('v',o.v,'m/s'));
+  bars=[BK(o.E)];
+ }
+ if(area==='me'){
+  let h,k,q,ang=0,x,y,ux=0,uy=1;
+  if(sit==='toss'){h=o.h*(1-(1-p)**2);const f=h/o.h;q=o.Q*f;k=Math.max(0,o.E0*(1-f));}
+  else{
+   if(sit==='swing'){const a0=.907,cc=z=>1-z/o.h*(1-Math.cos(a0)),a1=Math.acos(cc(o.h2)),th=a0*Math.cos(p*Math.acos(Math.min(1,a1/a0)));h=o.h*(1-Math.cos(th))/(1-Math.cos(a0));o.th=th;o.a0=a0;o.a1=a1}
+   else if(sit==='coaster'){o.tr=track(o);x=o.tr.x(p);h=Math.min(o.h,o.tr.at(x))}
+   else if(sit==='drop')h=o.h*(1-p*p);
+   else h=o.h-(o.h-o.h2)*p*p;
+   const d=G*o.m*(o.h-h);q=d*o.rr;k=Math.max(0,d-q);
+  }
+  const v=Math.sqrt(2*k/o.m),vm=sit==='toss'?o.v:sit==='coaster'?Math.sqrt(2*G*(o.h-Math.min(o.hb,o.hc,o.hd))):Math.sqrt(2*o.K/o.m),len=v/vm*62;
+  const vt=hide?'v = ?':live(v)+' m/s';
+  if(sit==='coaster'){
+   const{Y,at,when}=o.tr;let d='',sup='';
+   for(let i=70;i<=470;i+=5)d+=(d?'L':'M')+i+' '+Y(at(i)).toFixed(1);
+   for(let i=96;i<470;i+=26)sup+=`M${i} ${Y(at(i)).toFixed(1)}V350`;
+   const rail=`M24 ${Y(o.h)}H70${d.replace('M','L')}H536`;let brace='';
+   for(let i=96;i<444;i+=52){const a=Y(at(i)),b=Y(at(i+26));brace+=`M${i} 350L${i+26} ${Math.min(350,b+20)}L${i+52} 350`}
+   g+=`<path d="${brace}" stroke="#dfe7f3" stroke-width="2.5" fill="none"/><path d="M36 ${Y(o.h)}V350${sup}" stroke="#f7faff" stroke-width="5"/><path d="M38 ${Y(o.h)}V350${sup}" stroke="#8fa0ba" stroke-width="1.5"/><path d="${rail}" stroke="#7d0e0b" stroke-width="13" fill="none"/><path d="${rail}" stroke="#e8392c" stroke-width="8" fill="none"/><path d="${rail}" stroke="#ffd0c4" stroke-width="2.5" stroke-dasharray="2 9" fill="none"/>`;
+   Object.keys(XS).forEach((L,i)=>{const z=[o.h,o.hb,o.hc,o.hd][i],q=i?'h'+L.toLowerCase():'h',X=XS[L],asked=L===o.pt||o.find==='X'&&L===o.pq;
+    if(z/o.h>.09)g+=dimV(X,Y(z),350,q,fmt(z)+' m');else g+=tx(X+22,378,q,'h',fmt(z)+' m');
+    g+=`<g data-p="${when(L)}" style="cursor:pointer"><circle cx="${X}" cy="376" r="17" fill="${asked?'#ffd02e':'#fff'}" stroke="#1d1a2e" stroke-width="3"/><text x="${X}" y="383" text-anchor="middle" style="stroke:none">${L}</text></g>`});
+   y=Y(h);const sl=(Y(at(Math.min(470,x+3)))-Y(at(Math.max(70,x-3))))/6,A=Math.atan(sl),c=Math.cos(A),s=Math.sin(A),ax=x+c*(w+4)+s*20,ay=y+s*(w+4)-c*20;
+   g+=put(x,y-5,A*180/Math.PI)+mass(x,y-4)+(len>4?arrow(ax,ay,ax+c*len*.8,ay+s*len*.8,'var(--v)'):'')+(hide&&p===0?'':tx(x,y-tall-34,'vt','v',vt,'middle'));
+  }
+  if(sit==='fall'||sit==='drop'){
+   const Y=z=>350-z/o.h*255;x=235;y=Y(h);
+   g+=`<rect y="95" width="150" height="255" fill="url(#gBld)"/><rect x="128" y="95" width="22" height="255" fill="#b07c48" opacity=".55"/><path d="M0 86H206V98H0Z" fill="#7c5230"/><path d="M0 86H206" stroke="#d9ab78" stroke-width="3"/><path d="M8 86V64M52 86V64M96 86V64M140 86V64M0 64H142" stroke="#6b7488" stroke-width="4"/>`;
+   for(let i=0;i<4;i++)for(let j=0;j<3;j++)g+=`<g transform="translate(${14+j*39} ${116+i*57})"><rect x="-3" y="-3" width="32" height="42" fill="#fff6e3"/><rect width="26" height="36" fill="url(#gGlass)"/><path d="M13 0V36M0 18H26" stroke="#fff6e3" stroke-width="3"/><path d="M2 14L12 2" stroke="#fff" stroke-width="2"/><rect x="-6" y="39" width="38" height="5" fill="#a8713c"/></g>`;
+   g+=shade(x,.5+.5*(1-h/o.h));
+   if(p>.02)g+=put(x,Y(o.h),0,.22);
+   g+=dimV(375,Y(o.h),350,'h',fmt(o.h)+' m')+pt(x-50,Y(o.h)-12,'처음');
+   if(o.h2)g+=dash(160,500,Y(o.h2))+dimV(470,Y(o.h2),350,'h2',show('y',o.h2,'m'));
+   g+=put(x,y)+mass(x,y)+(len>4?arrow(x+w+8,y-tall/2,x+w+8,y-tall/2+len,'var(--v)')+tx(x+w+20,y-tall/2+14,'vt','v',vt):'');
+  }
+  if(sit==='slide'){
+   const X=z=>120+(1-z/o.h)*320,Y=z=>350-z/o.h*230,A=Math.atan2(230,320);x=X(h);y=Y(h);ang=A*180/Math.PI;
+   g+=`<path d="M84 122V350M116 122V350" stroke="#2a67b8" stroke-width="8"/>`+[150,180,210,240,270,300,330].map(i=>`<path d="M84 ${i}H116" stroke="#ffd02e" stroke-width="6" stroke-linecap="round"/>`).join('')+`<path d="M280 236V350" stroke="#2a67b8" stroke-width="8"/><path d="M84 122V84M116 122V84M84 86H116" stroke="#2a67b8" stroke-width="5"/><path d="M78 126H122L440 356H506" stroke="#8f0f0c" stroke-width="13" fill="none" stroke-linejoin="round"/><path d="M78 122H121L441 352H506" stroke="#e8392c" stroke-width="9" fill="none" stroke-linejoin="round"/><path d="M80 120H121L442 350H504" stroke="#ff9a86" stroke-width="2.5" fill="none"/>`;
+   g+=dimV(40,120,350,'h',fmt(o.h)+' m');
+   if(o.h2)g+=dimV(X(o.h2),Y(o.h2),350,'h2',fmt(o.h2)+' m');
+   const c=Math.cos(A),s=Math.sin(A),ax=x+s*26+c*(w+4),ay=y-c*26+s*(w+4);
+   g+=put(x,y,ang)+tx(x+s*(tall+14),y-c*(tall+14)-4,'m','m',fmt(o.m)+' kg','middle')+(len>4?arrow(ax,ay,ax+c*len,ay+s*len,'var(--v)')+tx(ax+c*20+14,ay+s*20-12,'vt','v',vt):'');
+  }
+  if(sit==='swing'){
+   const L=250,P=[285,40],at=t=>[P[0]-L*Math.sin(t),P[1]+L*Math.cos(t)],[xa,ya]=at(o.a0),[xb,yb]=at(o.a1),[xc,yc]=at(o.th);ang=o.th*180/Math.PI;
+   g+=`<path d="M176 352L285 36L394 352" stroke="#8a93a8" stroke-width="7" fill="none" opacity=".7"/><path d="M146 356L285 38L424 356" stroke="#1f5ba8" stroke-width="12" fill="none" stroke-linejoin="round"/><path d="M143 354L283 36" stroke="#6ba9ee" stroke-width="3"/><circle cx="285" cy="40" r="11" fill="url(#gGold)"/><path d="M${xa} ${ya}A${L} ${L} 0 0 0 ${2*P[0]-xa} ${ya}" stroke="#1d1a2e" stroke-width="2" stroke-dasharray="4 7" fill="none"/>`;
+   g+=dash(20,540,290)+`<text x="440" y="316" class="e">기준면</text>`+dimV(xa-20,ya,290,'h',fmt(o.h)+' m');
+   if(o.h2)g+=dimV(xb,yb,290,'h2',fmt(o.h2)+' m');
+   const c=Math.cos(o.th),s=Math.sin(o.th),ax=xc+c*(w+4)+s*26,ay=yc+s*(w+4)-c*26;
+   g+=`<ellipse cx="${xc}" cy="354" rx="30" ry="6" fill="#14202e" opacity=".25"/><path d="M${P[0]} ${P[1]}L${xc-c*24} ${yc-s*24}M${P[0]} ${P[1]}L${xc+c*24} ${yc+s*24}" stroke="#4a4a5e" stroke-width="3"/><g transform="translate(${xc} ${yc}) rotate(${ang})"><rect x="-29" y="0" width="58" height="9" rx="3" fill="url(#gWood)"/>${ART[sat?'sit':o.obj]}</g>`+tx(xc+(xc<150?48:0),yc+34,'m','m',fmt(o.m)+' kg','middle')+(len>4?arrow(ax,ay,ax+c*len,ay+s*len,'var(--v)')+tx(ax+8,ay-14,'vt','v',vt):'');
+  }
+  if(sit==='toss'){
+   const Y=z=>350-z/o.h*250;x=200;y=Y(h);
+   g+=dash(150,400,100)+pt(116,106,'최고점')+shade(x,1-.5*h/o.h)+dimV(360,100,350,'H',show('h',o.h,'m'))+put(x,y)+mass(x,y)+(len>4?arrow(x+w+12,y-tall/2+10,x+w+12,y-tall/2+10-len,'var(--v)')+tx(x+w+24,y-tall/2+8,'vt','v',vt):'')+tx(20,380,'v','v','처음 속력 '+fmt(o.v)+' m/s');
+  }
+  const Ep=G*o.m*h;bars=[BP(Ep),BK(k)];if(o.air)bars.push(BQ(q));bars.push(['역학적 에너지',Ep+k,'#1d1a2e']);
+ }
+ if(sit==='push'||sit==='brake'){
+  const br=sit==='brake',f=br?1-(1-p)**2:p*p,x0=110,x=x0+f*330,v=br?o.v*(1-p):o.v*p;
+  g+=shade(x)+put(x0,gy,0,.22)+(br?'':`<g transform="translate(${x-w-17} ${gy})">${ART.pusher}</g>`)+dimH(x0,x0+330,350,'s',fmt(o.s)+' m')+put(x,gy)+mass(x,gy);
+  const fl=`${br?'마찰력 ':''}${show('F',o.F,'N')}`;
+  if(br){if(p<.99)g+=arrow(x-w,gy-6,x-w-52,gy-6,'var(--f)',7);g+=tx(x-w-4,gy+23,'F','f',fl,'end').replace(/x="[-\d.]+"/,m=>`x="${Math.max(140,x-w-4)}"`)}
+  else g+=`<path d="M${x-w+2} ${gy-22}H${x+6}" stroke="#fff" stroke-width="13"/>`+arrow(x-w+4,gy-22,x+20,gy-22,'var(--f)',7)+tx(x-w-20,gy-84,'F','f',fl,'middle');
+  if(v/o.v>.05){const vx=Math.min(x+w+4,490);g+=arrow(vx,gy-20,vx+v/o.v*56,gy-20,'var(--v)')+tx(Math.min(vx,478),gy-34,br?'v':'vt','v',!br&&hide?'v = ?':live(v)+' m/s')}
+  const K=o.m*v*v/2;bars=br?[BK(K),BW(o.K-K,'마찰력이 한 일')]:[BW(K),BK(K)];
+ }
+ if(sit==='lift'){
+  const y=350-p*240,x=230;
+  g+=`<path d="M${x} 30V${y-tall+6}" stroke="#4a4a5e" stroke-width="4"/><path d="M${x-26} 0H${x+26}V12H${x-26}Z" fill="url(#gDark)"/><circle cx="${x}" cy="26" r="17" fill="url(#gMetal)" stroke="#4a4a5e" stroke-width="3"/><circle cx="${x}" cy="26" r="4" fill="#4a4a5e"/>`+shade(x,1-.4*p)+dash(150,400,110)+dimV(360,110,350,'h',fmt(o.h)+' m')+put(x,y)+mass(x,y)+arrow(x-w-16,y-10,x-w-16,y-66,'var(--f)',7)+tx(x-w-28,y-32,'F','f',hide?'? N':fmt(o.F)+' N','end');
+  bars=[BW(o.W*p),BP(o.W*p)];
+ }
+ const mx=Math.max(area==='me'?(o.E0??o.P1):0,o.W||0,o.sit==='brake'?o.K:0,...bars.map(b=>b[1]),1e-9);
+ return{g,bars,mx,o,place:PLACE[sit]||'park'};
+}
+
+/* ---------- 풀이 칸 ---------- */
+function solution(){
+ const o=model(area,C()),s=story(o),ask=FIND[o.sit][o.find];
+ $('prob').innerHTML=s.text;$('prob').className=S.mode==='try'&&S.lv===3?'plain':'';
+ const head=`<div class="mode"><button id="mShow" aria-pressed="${S.mode==='show'}">풀이 보기</button><button id="mTry" aria-pressed="${S.mode==='try'}">빈칸 도전</button></div>`;
+ if(S.mode==='show'){
+  $('sol').innerHTML=head+`<div class="step"><h3>1단계. 문장에서 값 찾기</h3>${s.rows.map(r=>`<div class="clue"><em>${r.t}</em>${Q(r.k,r.c,`${r.s} = ${fmt(r.x)} ${r.u}`)}</div>`).join('')}</div>
+  <div class="step"><h3>2단계. 알맞은 식 고르기</h3><p>${s.why}</p><div class="fx">${FX[s.fx]}</div></div>
+  <div class="step"><h3>3단계. 식에 값 넣기</h3><div class="fx">${s.put}</div></div>
+  <div class="step"><h3>4단계. 계산하기</h3>${s.calc.map(l=>`<div class="ln">${l}</div>`).join('')}<div class="res">${s.res||`${ask} ${eq(o.ans).replace('= ','')} ${o.unit}`}</div><div class="tip">${s.tip}</div></div>`;
+  return;
+ }
+ if(!T.opts){const g={sum:['lift','push'],pe:['ke','lift'],ke:['pe','push'],cons:['up','push'],loss:['cons','uploss'],up:['cons','lift'],uploss:['up','loss'],push:['lift','cons'],lift:['brake','ke'],brake:['lift','cons']};T={vals:[],opts:[s.fx,...g[s.fx]].sort(()=>Math.random()-.5),n:1}}
+ $('sol').innerHTML=head+`<div class="step"><h3>1단계. 문장에서 값 찾기</h3><p>문장과 그림에서 단서를 찾아 숫자를 넣으세요.</p>${s.rows.map((r,i)=>`<div class="clue"><label for="t${i}" class="${r.c}"><b>${{m:'질량 m',h:'높이 h',v:'속력 v',s:'이동 거리',힘:'작용한 힘','처음 h':'처음 높이','나중 h':'구하는 지점의 높이','처음 v':'처음 속력','나중 v':'나중 속력','최고점 v':'최고점에서의 속력'}[r.s]||r.s}</b></label><span><input id="t${i}" type="number" step="any" inputmode="decimal" value="${T.vals[i]??''}"> ${r.u}</span></div>`).join('')}<button id="c1" class="go" style="margin-top:10px">값 확인</button><p class="msg" id="g1" role="status"></p></div>
+ <div class="step" ${T.n<2?'hidden':''}><h3>2단계. 알맞은 식 고르기</h3><div class="pick">${T.opts.map(k=>`<button data-f="${k}" class="${T.pick===k?(k===s.fx?'ok':'no'):''}">${FX[k]}</button>`).join('')}</div><p class="msg" id="g2" role="status">${T.pick?(T.pick===s.fx?'맞았습니다. '+s.why:'상황을 다시 보세요. 어떤 에너지가 줄고, 어떤 에너지가 늘어나나요?'):''}</p></div>
+ <div class="step ans" ${T.n<3?'hidden':''}><h3>3단계. 계산해서 답 쓰기</h3><div class="fx">${s.put}</div><label for="ta">${ask} </label><input id="ta" type="number" step="any" inputmode="decimal" value="${T.ans??''}"> ${o.unit} <button id="c3" class="go">채점</button><p class="small">나누어떨어지지 않으면 소수 둘째 자리까지 쓰세요.</p><p class="msg" id="g3" role="status"></p></div>`;
+ $('c1').onclick=()=>{let bad=[];s.rows.forEach((r,i)=>{const e=$('t'+i),ok=e.value!==''&&close(+e.value,r.x);e.className=ok?'ok':'no';if(!ok)bad.push(r)});
+  if(!bad.length){T.n=Math.max(T.n,2);solution();s.rows.forEach((r,i)=>$('t'+i).className='ok');$('g1').textContent='모두 찾았습니다. 이제 식을 골라 보세요.'}
+  else{$('g1').textContent='힌트: '+(bad[0].x===0?`${bad[0].t} → 이때 값은 얼마일까요?`:bad[0].k==='h'&&o.ref?'높이는 기준면에서 재야 합니다.':bad[0].k==='F'&&o.sit==='lift'?'무게는 9.8 × 질량입니다.':'문장에서 같은 색으로 쓰인 숫자를 찾아보세요.');}};
+ document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{T.pick=b.dataset.f;if(T.pick===s.fx)T.n=3;solution()});
+ $('c3').onclick=()=>{const e=$('ta'),ok=e.value!==''&&close(+e.value,o.ans);e.className=ok?'ok':'no';
+  $('g3').innerHTML=ok?`정답입니다! ${s.tip}`:`아직 아닙니다. 계산의 첫 줄은 이렇습니다.<br>${s.calc[0]}`};
+}
+const close=(a,b)=>Math.abs(a-b)<=Math.max(.0051,Math.abs(b)*.005)&&!(b!==0&&Math.abs(a-b)>Math.abs(b)*.05);
+
+/* ---------- 조건 칸 ---------- */
+function fields(c){
+ const s=c.sit;
+ if(s==='shelf')return[...(c.find==='m'?[]:['m']),...(c.find==='h'?[]:['h']),...(c.ref?['b']:[]),...(c.find==='E'?[]:['E'])];
+ if(s==='run')return[...(c.find==='m'?[]:['m']),...(c.find==='v'?[]:['v']),...(c.find==='E'?[]:['E'])];
+ if(s==='coaster')return['m','h','hb','hc','hd'];
+ if(s==='drop')return['m','h',c.find==='y'?'n':'h2'];
+ if(s==='toss')return['m','v',...(c.air?['r']:[])];
+ if(area==='me')return['m','h','h2',...(c.air?['r']:[])];
+ return{push:['m','F','s'],lift:['m','h'],brake:['m','v','s']}[s];
+}
+const limit=(k,c)=>{let lo=NUM[k][3],hi=NUM[k][4];if(/^h[2bcd]$/.test(k)){hi=near(c.h-.1);if(c.sit==='drop')lo=.1}if(k==='h'&&area==='me')lo=.2;if(k==='b'&&c.find!=='h')hi=near(c.h-.1);if(k==='h'&&c.ref)lo=.2;return[lo,hi]};
+const top=(k,c)=>{const t=SLIDE[k],[,hi]=limit(k,c);if(/^(h[2bcd]|b|r|n)$/.test(k))return hi;const a=k==='E'?Math.max(100,c.E*2):typeof t==='object'?(t[c.obj]??t[c.sit]??hi):t;return Math.min(hi,Math.max(a,c[k]))};
+function tidy(c){for(const k of['h2','hb','hc','hd'])if(c[k]>=c.h)c[k]=Math.max(0,near(c.h-.1));if(c.sit==='drop'&&c.h2<.1)c.h2=.1;if(c.ref&&c.find!=='h'&&c.b>=c.h)c.b=Math.max(.1,near(c.h-.1))}
+const group=(t,k,o,cur)=>`<fieldset><legend>${t}</legend><div class="opts">${Object.entries(o).map(([i,n])=>`<button data-k="${k}" data-v="${i}" aria-pressed="${String(cur)===i}">${n}</button>`).join('')}</div></fieldset>`;
+function controls(){
+ const c=C();let t=group('도전 난이도','lv',LV,S.lv)+`<p class="small" style="margin:-10px 0 10px">${LVD[S.lv]}</p><button id="rnd" class="go" style="width:100%;margin-bottom:16px">새 문제 뽑기</button>`;
+ if(Object.keys(AREAS[area].sits).length>1)t+=group('상황','sit',AREAS[area].sits,c.sit);
+ t+=group('물체','obj',Object.fromEntries(OBJS[c.sit].map(k=>[k,OBJ[k][0]])),c.obj);
+ if(Object.keys(FIND[c.sit]).length>1)t+=group('구하는 것','find',FIND[c.sit],c.find);
+ if(area==='pe')t+=group('기준면','ref',{0:'지면',1:'책상 면'},c.ref);
+ if(c.sit==='coaster'){t+=group('구하는 지점','pt',{B:'B',C:'C',D:'D'},c.pt);if(c.find==='X')t+=group('비교할 지점','pq',{B:'B',C:'C',D:'D'},c.pq)}
+ else if(area==='me'&&c.sit!=='drop')t+=group(c.sit==='slide'?'마찰과 공기 저항':'공기 저항','air',{0:'없음',1:'있음'},c.air);
+ t+=fields(c).map(k=>{const n=NUM[k],[lo,hi]=limit(k,c),nm=k==='h'&&c.sit==='coaster'?'A의 높이':k==='h'&&area==='me'?'처음 높이':k==='h'&&c.sit==='shelf'?'지면에서의 높이':k==='v'&&c.sit!=='run'?'처음 속력':k==='E'?AREAS[area].n:n[0];
+  return`<div class="num" style="--c:var(--${n[2]})"><label for="n_${k}">${nm}<span><input id="n_${k}" data-n="${k}" type="number" min="${lo}" max="${hi}" step="any" value="${near(c[k])}">${n[1]}</span></label><input id="r_${k}" data-n="${k}" type="range" min="${lo}" max="${top(k,c)}" step="${n[5]}" value="${c[k]}" aria-label="${nm} 조절"></div>`}).join('');
+ $('ctl').innerHTML=t;
+}
+const redo=()=>{T={};stop();solution();draw();save()};
+function set(k,v){
+ const c=C();
+ if(k==='obj'){c.obj=v;c.m=OBJ[v][1];if(c.find==='m'){c.find='E'}if(c.E!==undefined&&c.find!=='E')c.E=near(model(area,{...c,find:'E'}).E)}
+ else if(k==='find'){const o=model(area,c);for(const i of['m','h','v','E'])if(c[i]!==undefined&&o[i]!==undefined)c[i]=near(o[i]);c.find=v;if('E'in c)c.E=near(model(area,{...c,find:'E'}).E)}
+ else if(k==='sit'){c.sit=v;c.find=Object.keys(FIND[v])[0];if(!OBJS[v].includes(c.obj)){c.obj=OBJS[v][0];c.m=OBJ[c.obj][1]}
+  Object.assign(c,{fall:{h:10,h2:0},slide:{h:2.5,h2:0},swing:{h:.9,h2:0},toss:{v:14},coaster:{h:40,hb:0,hc:30,hd:17.5,pt:'C',pq:'B'},drop:{h:20,h2:5,n:3},push:{F:20,s:4,m:10,obj:'box'},lift:{h:2},brake:{v:8,s:8,m:60,obj:'bike'}}[v])}
+ else if(k==='pt'||k==='pq'){const o=k==='pt'?'pq':'pt';if(c[o]===v)c[o]=c[k];c[k]=v}
+ else c[k]=+v;
+ tidy(c);controls();
+ if(/^(sit|find|pt)$/.test(k)){if(c.sit==='coaster')p=track(c).when(c.pt);if(c.sit==='drop')p=Math.sqrt(1-model(area,c).h2/c.h)}
+}
+/* ---------- 난이도별 새 문제: 답이 깔끔한 값이 자주 나오도록 고른다 ---------- */
+const any=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const MASS={ball:[.5,1,2],apple:[.2,.5],cat:[2,4,5],box:[5,10,20],kid:[40,50,60],bike:[50,60,80],car:[1000,1500],cart:[200,500,1000]};
+function gen(a,lv){
+ const c=fresh()[a],to=s=>{c.sit=s;c.obj=any(OBJS[s]);c.m=any(MASS[c.obj])};
+ if(a==='pe'){to('shelf');c.h=any([2,2.5,3,4,5]);c.b=any([.5,1,1.5]);Object.assign(c,lv===1?{ref:0,find:'E'}:lv===2?any([{ref:0,find:'m'},{ref:0,find:'h'},{ref:1,find:'E'}]):{ref:1,find:any(['m','h'])});c.E=near(G*c.m*(c.h-(c.ref?c.b:0)))}
+ if(a==='ke'){to('run');c.v=any(lv===3?[2.5,4.5,7.5,12.5]:[2,3,4,5,6,8,10]);c.E=near(c.m*c.v**2/2);c.find=lv===1?'E':lv===2?any(['m','v']):any(['m','v','v','E'])}
+ if(a==='me'){
+  const kind=lv===1?any(['fall','slide','swing']):lv===2?any(['fall','slide','toss','coaster','coaster']):any(['coaster','coaster','drop','drop','fall','slide','swing','toss']);to(kind);
+  c.find=any(Object.keys(FIND[kind]).filter(f=>kind!=='coaster'||(lv===3)===(f==='X')));
+  if(lv===3){c.air=1;c.r=any([10,20,36])}
+  if(kind==='coaster'){Object.assign(c,any([{h:40,hb:0,hc:30,hd:17.5},{h:40,hb:17.5,hc:37.5,hd:0},{h:22.5,hb:0,hc:20,hd:12.5},{h:22.5,hb:12.5,hc:20,hd:0},{h:25,hb:2.5,hc:15,hd:22.5},{h:10,hb:0,hc:8.4,hd:3.6}]));[c.pt,c.pq]=shuffle(['B','C','D'])}
+  else if(kind==='drop'){c.n=any([1,2,3,4]);c.h2=any([2,5,10]);c.h=c.h2*(c.n+1)}
+  else if(kind==='toss')c.v=any([7,9.8,14,19.6,28]);
+  else{const d=any({fall:[2.5,10,22.5,40],slide:[1.6,2.5,3.6,10],swing:[.4,.9,1.6,2.5]}[kind]);c.h2=lv===2?any([1,2,5]):0;c.h=near(d+c.h2)}
+ }
+ if(a==='work'){
+  to(lv===1?'lift':any(['push','brake']));
+  if(c.sit==='lift'){c.h=any([.5,1,1.5,2,3]);c.find='W'}
+  if(c.sit==='push'){const v=any(lv===3?[1.5,2.5,3.5]:[2,4,5]);c.s=any([2,4,5]);c.F=near(c.m*v*v/2/c.s);c.find='v'}
+  if(c.sit==='brake'){c.v=any(lv===3?[5,15,25]:[4,8,10,20]);c.s=any(lv===3?[6,15,30]:[4,8,10,20]);c.find='F'}
+ }
+ return c;
+}
+function random(){S.all[area]=gen(area,S.lv);controls();p=0;redo()}
+
+/* ---------- 교과서 유형 문제: 보기 고르기, 알맞은 말, 표 채우기, 서술형 ---------- */
+const KIND={num:'계산하기',bogi:'보기에서 고르기',table:'표의 빈칸 채우기',word:'알맞은 말 고르기',essay:'서술형'};
+const MARK=['ㄱ','ㄴ','ㄷ'],CIR=['①','②','③','④','⑤'],AIR='(단, 공기 저항과 마찰은 무시한다.)';
+const cfg=(a,o)=>({a,c:{...fresh()[a],...o},p:0});
+const n2=x=>fmt(x);
+/* 참 문장과 거짓 문장의 짝. [참, 거짓, 해설] */
+const BOGI={
+swing(){const h=any([.4,.9,1.6,2.5]),m=any([1,2,5]),v=Math.sqrt(19.6*h);return{stem:`그림은 질량이 ${m} kg인 상자를 실은 그네가 가장 낮은 지점보다 ${n2(h)} m 높은 곳에서 정지 상태로 출발하는 모습이다.`,pic:cfg('me',{sit:'swing',obj:'box',m,h,h2:0}),s:[
+ ['운동 에너지는 가장 낮은 지점에서 최대이다.','운동 에너지는 출발한 지점에서 최대이다.','가장 낮은 지점에서 속력이 가장 빠르다.'],
+ ['내려가는 동안 위치 에너지가 운동 에너지로 전환된다.','내려가는 동안 운동 에너지가 위치 에너지로 전환된다.','높이가 낮아지고 속력이 빨라진다.'],
+ ['반대편으로 올라가는 동안 역학적 에너지는 일정하다.','반대편으로 올라가는 동안 역학적 에너지는 점점 커진다.','공기 저항과 마찰이 없으면 역학적 에너지는 보존된다.'],
+ [`가장 낮은 지점에서 속력은 ${n2(v)} m/s이다.`,`가장 낮은 지점에서 속력은 ${n2(v*2)} m/s이다.`,`9.8 × ${n2(h)} = ½ × v²이므로 v = ${n2(v)} m/s이다.`]]}},
+fall(){const h=any([2.5,10,22.5,40]),m=any([1,2,5]),v=Math.sqrt(19.6*h),E=G*m*h;return{stem:`그림은 질량이 ${m} kg인 공을 지면에서 높이 ${n2(h)} m인 곳에서 가만히 놓은 모습이다. 지면을 기준면으로 한다.`,pic:cfg('me',{sit:'fall',obj:'ball',m,h,h2:0}),s:[
+ [`놓는 순간 공의 위치 에너지는 ${n2(E)} J이다.`,`놓는 순간 공의 위치 에너지는 ${n2(m*h)} J이다.`,`위치 에너지 = 9.8 × ${m} × ${n2(h)} = ${n2(E)} J이다.`],
+ [`지면에 도달하는 순간의 속력은 ${n2(v)} m/s이다.`,`지면에 도달하는 순간의 속력은 ${n2(v/2)} m/s이다.`,`v² = 2 × 9.8 × ${n2(h)} = ${n2(19.6*h)}이므로 v = ${n2(v)} m/s이다.`],
+ [`높이 ${n2(h/2)} m인 지점에서 운동 에너지와 위치 에너지는 같다.`,`높이 ${n2(h/2)} m인 지점에서 운동 에너지는 위치 에너지의 2배이다.`,'처음 높이의 절반까지 내려오면 위치 에너지의 절반이 운동 에너지로 전환된다.'],
+ [`지면에 도달할 때까지 중력이 공에 한 일은 ${n2(E)} J이다.`,'지면에 도달할 때까지 중력이 공에 한 일은 0이다.','중력이 한 일은 증가한 운동 에너지와 같다.'],
+ ['질량이 2배인 공을 같은 높이에서 놓아도 지면에 도달하는 속력은 같다.','질량이 2배인 공을 같은 높이에서 놓으면 지면에 도달하는 속력도 2배이다.','양쪽의 질량이 지워지므로 속력은 질량과 관계없다.']]}},
+coaster(){const k=any([{h:40,hb:0,hc:30,hd:17.5},{h:22.5,hb:0,hc:20,hd:12.5},{h:22.5,hb:12.5,hc:20,hd:0}]),m=any([200,500]),L=['B','C','D'],H=[k.hb,k.hc,k.hd],lo=L[H.indexOf(Math.min(...H))],hi=L[H.indexOf(Math.max(...H))],q=Math.sqrt(19.6*(k.h-k.hc));return{stem:`그림과 같이 질량이 ${m} kg인 열차가 높이 ${n2(k.h)} m인 A 지점에서 정지 상태로 출발하여 B, C, D 지점을 지난다.`,pic:cfg('me',{sit:'coaster',obj:'cart',m,...k}),s:[
+ [`B, C, D 중 속력이 가장 빠른 지점은 ${lo}이다.`,`B, C, D 중 속력이 가장 빠른 지점은 ${hi}이다.`,'높이가 가장 낮은 지점에서 속력이 가장 빠르다.'],
+ ['역학적 에너지는 A, B, C, D에서 모두 같다.','역학적 에너지는 A에서 가장 크고 점점 줄어든다.','마찰과 공기 저항이 없으면 역학적 에너지는 보존된다.'],
+ [`C 지점을 지날 때 속력은 ${n2(q)} m/s이다.`,`C 지점을 지날 때 속력은 ${n2(q*2)} m/s이다.`,`v² = 2 × 9.8 × (${n2(k.h)} − ${n2(k.hc)}) = ${n2(q*q)}이므로 v = ${n2(q)} m/s이다.`],
+ [`이 열차는 높이 ${n2(k.h+5)} m인 지점까지 올라갈 수 없다.`,`이 열차는 높이 ${n2(k.h+5)} m인 지점까지 올라갈 수 있다.`,'정지 상태에서 출발했으므로 출발한 높이보다 높이 올라갈 수 없다.']]}},
+pair(){const m=any([1,2,3]),v=any([2,3,4]);return{stem:`물체 A는 질량이 ${m} kg이고 속력이 ${v*2} m/s이다. 물체 B는 질량이 ${m*2} kg이고 속력이 ${v} m/s이다.`,s:[
+ [`A의 운동 에너지는 ${n2(m*v*v*2)} J이다.`,`A의 운동 에너지는 ${n2(m*v)} J이다.`,`½ × ${m} × ${v*2}² = ${n2(m*v*v*2)} J이다.`],
+ ['운동 에너지는 A가 B의 2배이다.','A와 B의 운동 에너지는 같다.',`A는 ${n2(m*v*v*2)} J, B는 ${n2(m*v*v)} J이다.`],
+ ['B의 속력이 2배가 되면 B의 운동 에너지는 4배가 된다.','B의 속력이 2배가 되면 B의 운동 에너지도 2배가 된다.','운동 에너지는 속력의 제곱에 비례한다.'],
+ [`A가 정지할 때까지 할 수 있는 일은 ${n2(m*v*v*2)} J이다.`,'운동하는 A는 다른 물체에 일을 할 수 없다.','운동 에너지만큼 일을 할 수 있다.']]}}};
+/* 문장 속 [맞는 말, 틀린 말] */
+const WORD=[
+ [1,['자유 낙하 하는 공의 ',['위치','운동'],' 에너지는 ',['운동','위치'],' 에너지로 전환된다.']],
+ [1,['운동 에너지는 질량에 ',['비례','반비례'],'하고, ',['속력의 제곱','속력'],'에 비례한다.']],
+ [1,['그네가 가장 낮은 지점을 지날 때 속력이 가장 ',['빠르고','느리고'],', 가장 높은 지점에서는 속력이 ',['0이 된다','최대가 된다'],'.']],
+ [1,['상자를 천천히 들어 올릴 때 한 일은 상자의 ',['위치','운동'],' 에너지로 전환된다. 들어 올린 높이가 2배가 되면 한 일은 ',['2배','4배'],'가 된다.']],
+ [2,['위로 던진 공이 올라가는 동안 ',['운동','위치'],' 에너지는 감소하고, 역학적 에너지는 ',['일정하다','감소한다'],'. (공기 저항은 무시)']],
+ [2,['물체의 속력이 3배가 되면 운동 에너지는 ',['9배','3배'],'가 되고, 질량이 3배가 되면 운동 에너지는 ',['3배','9배'],'가 된다.']],
+ [2,['기준면을 지면에서 책상 면으로 바꾸면 선반 위 화분의 높이는 ',['작아지고','커지고'],', 위치 에너지도 ',['작아진다','커진다'],'.']],
+ [3,['공기 저항이 있을 때 낙하하는 물체의 역학적 에너지는 ',['감소하고','일정하고'],', 줄어든 에너지는 ',['열에너지 등으로 전환된다','완전히 사라진다'],'.']],
+ [3,['같은 마찰력으로 브레이크를 잡을 때 처음 속력이 2배가 되면 정지할 때까지 이동한 거리는 ',['4배','2배'],'가 된다. 이때 마찰력이 한 일은 감소한 ',['운동','위치'],' 에너지와 같다.']],
+ [3,['같은 공을 4배 높은 곳에서 놓으면 지면에 도달할 때 운동 에너지는 ',['4배','2배'],'가 되고, 속력은 ',['2배','4배'],'가 된다.']]];
+const ESSAY=[
+ [1,()=>{const E=any([12,20,35,50]);return[`공이 높은 곳에서 자유 낙하 하여 지면에 도달하는 동안 위치 에너지가 ${E} J 감소하였다. 중력이 공에 한 일과 증가한 운동 에너지는 각각 몇 J인지 쓰고, 그 까닭을 설명하시오. ${AIR}`,`둘 다 ${E} J이다. 중력이 한 일만큼 위치 에너지가 감소하고, 감소한 위치 에너지는 모두 운동 에너지로 전환되기 때문이다.`,`중력이 한 일과 증가한 운동 에너지를 모두 ${E} J이라고 썼다.`,'감소한 위치 에너지가 운동 에너지로 전환된다고 설명했다.']}],
+ [1,()=>['그네가 가장 높은 지점에서 가장 낮은 지점으로 내려올 때 속력이 빨라지는 까닭을 에너지 전환으로 설명하시오. '+AIR,'높이가 낮아지면서 위치 에너지가 감소하고, 감소한 만큼 운동 에너지가 증가하므로 속력이 빨라진다.','위치 에너지가 감소한다고 썼다.','감소한 만큼 운동 에너지가 증가하여 속력이 빨라진다고 연결했다.']],
+ [2,()=>{const h=any([10,15,20]);return[`높이 ${h} m인 지점에서 정지 상태로 출발한 롤러코스터가 높이 ${h+4} m인 언덕을 넘을 수 없는 까닭을 역학적 에너지 보존 법칙으로 설명하시오. ${AIR}`,`역학적 에너지는 처음 위치 에너지(높이 ${h} m)로 일정하다. 높이 ${h+4} m에서의 위치 에너지는 이보다 크므로, 열차가 가진 에너지로는 그 높이에 도달할 수 없다.`,'역학적 에너지가 일정하게 보존된다고 썼다.',`${h+4} m에서의 위치 에너지가 처음 역학적 에너지보다 크다고 설명했다.`]}],
+ [2,()=>['질량이 같은 두 공이 있다. 하나는 자유 낙하 하고, 다른 하나는 같은 높이의 매끄러운 경사면을 따라 내려온다. 지면에 도달하는 순간 두 공의 속력을 비교하고, 그 까닭을 설명하시오. '+AIR,'두 공의 속력은 같다. 처음 높이와 질량이 같아 감소한 위치 에너지가 같고, 모두 운동 에너지로 전환되기 때문이다.','속력이 같다고 썼다.','감소한 위치 에너지가 같아 증가한 운동 에너지도 같다고 설명했다.']],
+ [3,()=>{const s=any([5,8,10]);return[`자전거가 브레이크를 잡은 뒤 ${s} m를 이동하여 정지하였다. 정지할 때까지 이동한 거리를 ${s*4} m로 늘리는 방법을 두 가지 쓰고, 일과 에너지의 관계로 설명하시오. 한 번에 한 조건만 바꾼다.`,`처음 속력을 2배로 하거나, 마찰력을 1/4로 줄이거나, 전체 질량을 4배로 한다(마찰력은 그대로). 마찰력 × 이동 거리 = ½mv²이므로 이동 거리는 운동 에너지에 비례하고 마찰력에 반비례한다.`,'알맞은 방법을 두 가지 썼다.','마찰력이 한 일과 감소한 운동 에너지가 같다는 관계로 설명했다.']}],
+ [3,()=>['실제로 그네를 한 번 밀어 준 뒤 가만히 두면 올라가는 높이가 점점 낮아지다가 멈춘다. 그 까닭을 역학적 에너지와 관련지어 설명하시오.','공기 저항과 마찰 때문에 역학적 에너지의 일부가 열에너지 등으로 전환되어 역학적 에너지가 점점 감소하기 때문이다.','공기 저항이나 마찰을 까닭으로 들었다.','역학적 에너지가 열에너지 등으로 전환되어 감소한다고 설명했다.']]];
+function make(type,lv){
+ if(type==='num'){const a=any(['pe','ke','me','me','work']);return{type,a,c:gen(a,lv)}}
+ if(type==='bogi'){
+  const b=BOGI[any(lv===1?['swing','pair','fall']:lv===2?['fall','swing','coaster']:['coaster','fall'])](),truth=any([[1,0,0],[0,1,0],[0,0,1],[1,1,0],[1,0,1],[0,1,1],[1,1,1]]);
+  const s=shuffle(b.s).slice(0,3).map((x,i)=>({t:x[truth[i]?0:1],y:!!truth[i],w:x[2]})),all=['ㄱ','ㄴ','ㄷ','ㄱ, ㄴ','ㄱ, ㄷ','ㄴ, ㄷ','ㄱ, ㄴ, ㄷ'],ok=MARK.filter((_,i)=>truth[i]).join(', ');
+  const op=[ok,...shuffle(all.filter(x=>x!==ok)).slice(0,4)].sort((a,b)=>all.indexOf(a)-all.indexOf(b));
+  return{type,stem:`${b.stem} 이에 대한 설명으로 옳은 것만을 [보기]에서 있는 대로 고른 것은? ${AIR}`,pic:b.pic,s,op,ok:op.indexOf(ok)};
+ }
+ if(type==='word'){const w=any(WORD.filter(x=>x[0]===lv))[1];return{type,stem:'알맞은 말을 고르시오.',w:w.map(x=>Array.isArray(x)?{ok:x[0],op:shuffle(x)}:x)}}
+ if(type==='table'){
+  const m=any([1,2,5]),h=any([10,20,40]),f=any([.25,.5,.75]),ha=h*f,E=G*m*h,P=G*m*ha;
+  const q={type,m,h,ha,pic:cfg('me',{sit:'drop',find:'X',obj:'ball',m,h,h2:ha}),stem:`표는 질량이 ${m} kg인 공을 높이 ${n2(h)} m인 O 지점에서 가만히 놓았을 때, A 지점과 지면 B에서의 에너지를 나타낸 것이다. ${lv===3?'A 지점의 높이와 ':''}빈칸에 알맞은 값을 쓰시오. (단, 지면을 기준면으로 하고 공기 저항은 무시한다.)`};
+  q.rows=lv===1?[['높이(m)',h,ha,0],['위치 에너지(J)',E,P,0],['운동 에너지(J)',0,'?','?'],['역학적 에너지(J)',E,'?',E]]:lv===2?[['높이(m)',h,ha,0],['위치 에너지(J)','?','?',0],['운동 에너지(J)',0,'?','?'],['역학적 에너지(J)',E,E,E]]:[['높이(m)',h,'?',0],['위치 에너지(J)','?','?',0],['운동 에너지(J)',0,E-P,'?'],['역학적 에너지(J)','?','','']];
+  const full=[[h,ha,0],[E,P,0],[0,E-P,E],[E,E,E]];q.key=[];q.rows=q.rows.map((r,i)=>r.map((x,j)=>typeof x==='string'&&x.includes('?')&&j?(q.key.push(full[i][j-1]),{b:q.key.length-1}):x===''?'같음':x));
+  if(lv===3)q.pic.p=0;q.hideH=lv===3;return q;
+ }
+ const e=any(ESSAY.filter(x=>x[0]===lv))[1]();return{type:'essay',stem:e[0],model:e[1],chk:[e[2],e[3]]};
+}
+const val=x=>x===undefined||x===''?NaN:+String(x).replace(/,/g,'');
+const points=(q,a)=>{
+ if(q.type==='essay')return a&&a.t&&a.t.trim()?((a.c||[]).filter(Boolean).length)*5:0;
+ if(a===undefined)return 0;
+ const ok=q.type==='num'?close(val(a),model(q.a,q.c).ans):q.type==='bogi'?a===q.ok:q.type==='word'?q.w.filter(x=>x.op).every((x,i)=>a[i]===x.ok):q.key.every((k,i)=>close(val(a[i]),k));
+ return ok?10:0;
+};
+const did=(q,a)=>q.type==='essay'?!!(a&&a.t&&a.t.trim()):q.type==='word'?!!a&&q.w.filter(x=>x.op).every((_,i)=>a[i]):q.type==='table'?!!a&&q.key.every((_,i)=>a[i]):a!==undefined&&a!=='';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const stemOf=q=>q.type==='num'?story(model(q.a,q.c)).text:q.stem;
+/* 문제 한 개. done이면 답을 고칠 수 없다 */
+function qView(q,a,done){
+ const off=done?'disabled':'';let h='';
+ if(q.type==='num'){const o=model(q.a,q.c);h=`<div class="one row"><label for="q0"><b>${FIND[o.sit][o.find]}</b></label><input id="q0" data-in="0" type="number" step="any" inputmode="decimal" value="${esc(a??'')}" ${off}> <b>${o.unit}</b></div><p class="small">나누어떨어지지 않으면 소수 둘째 자리까지 쓰세요.</p>`}
+ if(q.type==='bogi')h=`<div class="bogi"><b>보기</b>${q.s.map((s,i)=>`<p>${MARK[i]}. ${s.t}</p>`).join('')}</div><div class="five">${q.op.map((t,i)=>`<button data-ch="${i}" aria-pressed="${a===i}" ${off}>${CIR[i]} ${t}</button>`).join('')}</div>`;
+ if(q.type==='word'){let k=-1;h=`<p class="pairs">${q.w.map(x=>{if(!x.op)return x;k++;const j=k;return`<span>( ${x.op.map((t,n)=>`<button data-w="${j}:${n}" aria-pressed="${!!a&&a[j]===t}" ${off}>${t}</button>`).join(' , ')} )</span>`}).join('')}</p>`}
+ if(q.type==='table')h=`<table><tr><th>지점</th><th>O</th><th>A</th><th>B</th></tr>${q.rows.map(r=>`<tr><th>${r[0]}</th>${r.slice(1).map(x=>`<td>${x.b!==undefined?`<input id="q${x.b}" data-in="${x.b}" type="number" step="any" inputmode="decimal" aria-label="${r[0]} 빈칸" value="${esc(a?.[x.b]??'')}" ${off}>`:typeof x==='number'?fmt(x):x}</td>`).join('')}</tr>`).join('')}</table>`;
+ if(q.type==='essay')h=`<textarea id="q0" data-in="0" aria-label="서술형 답" placeholder="까닭이 드러나도록 문장으로 쓰세요." ${off}>${esc(a?.t??'')}</textarea>`;
+ const pic=q.type==='num'||q.pic;
+ return`<div class="qq ${pic?'two':''}"><div><p class="small">${KIND[q.type]}</p><div class="stem plain">${stemOf(q)}</div>${h}</div>${pic?'<svg id="qp" viewBox="0 0 560 400" role="img" aria-label="문제 상황 그림"></svg>':''}</div>`;
+}
+function qPic(q){
+ const s=$('qp');if(!s)return;const r=q.type==='num'?picture(q.a,q.c,q.c.sit==='run'?.35:0,true):picture(q.pic.a,q.pic.c,q.pic.p,true);
+ if(q.hideH)r.g=r.g.replace(/(data-q="h2"[^>]*>)[^<]*/g,'$1? m');paint(s,r);
+}
+function solve(q){
+ if(q.type==='num'){const o=model(q.a,q.c),s=story(o);return`<p><b>값 찾기</b> ${s.rows.map(r=>`${r.s} = ${fmt(r.x)} ${r.u}`).join(', ')}</p><p><b>식</b> ${FX[s.fx]}</p><div class="fx">${s.put}</div>${s.calc.map(x=>`<div class="ln">${x}</div>`).join('')}<div class="res">${s.res||`${FIND[o.sit][o.find]} ${eq(o.ans).replace('= ','')} ${o.unit}`}</div>`}
+ if(q.type==='bogi')return q.s.map((s,i)=>`<p><b class="${s.y?'good':'bad'}">${MARK[i]} ${s.y?'옳음':'틀림'}</b> ${s.w}</p>`).join('')+`<div class="res">정답 ${CIR[q.ok]} ${q.op[q.ok]}</div>`;
+ if(q.type==='word')return`<p>${q.w.map(x=>x.op?`<b class="good">${x.ok}</b>`:x).join('')}</p>`;
+ if(q.type==='table')return`<p>역학적 에너지는 어느 지점에서나 9.8 × ${q.m} × ${fmt(q.h)} = ${fmt(G*q.m*q.h)} J로 같다.</p><p>A 지점(높이 ${fmt(q.ha)} m)의 위치 에너지는 9.8 × ${q.m} × ${fmt(q.ha)} = ${fmt(G*q.m*q.ha)} J이고, 운동 에너지는 나머지 ${fmt(G*q.m*(q.h-q.ha))} J이다.</p><p>지면 B에서는 위치 에너지가 0이므로 모두 운동 에너지이다.</p>`;
+ return`<p><b>예시 답안</b> ${q.model}</p>`;
+}
+const checks=(q,a,i)=>q.type!=='essay'?'':a&&a.t&&a.t.trim()?`<p style="margin-top:10px"><b>스스로 채점하기</b> 예시 답안과 비교해 해당하는 항목에 표시하세요. (항목당 5점)</p>${q.chk.map((t,k)=>`<label class="chk"><input type="checkbox" id="k${i}_${k}" data-c="${i}:${k}" ${a.c?.[k]?'checked':''}><span>${t}</span></label>`).join('')}`:'<p>답을 쓰지 않아 0점입니다.</p>';
+/* 답 입력을 한곳에서 받는다 */
+function answer(e,q,get,put){
+ const t=e.target.closest('[data-in],[data-ch],[data-w]');if(!t||t.disabled)return false;const d=t.dataset;
+ if(d.in!==undefined&&e.type==='input'){if(q.type==='num')put(t.value===''?undefined:t.value);else if(q.type==='essay')put({...get(),t:t.value});else{const a=[...(get()||[])];a[+d.in]=t.value;put(a)}save();return false}
+ if(e.type!=='click')return false;
+ if(d.ch!==undefined)put(+d.ch);else if(d.w){const[i,n]=d.w.split(':').map(Number),a=[...(get()||[])];a[i]=q.w.filter(x=>x.op)[i].op[n];put(a)}else return false;
+ save();return true;
+}
+
+/* ---------- 유형별 연습 ---------- */
+function drillNew(){const d=S.dr||{type:'bogi',lv:S.lv,n:0,ok:0};S.dr={...d,q:make(d.type,d.lv),a:undefined,done:false};save()}
+function drillView(){
+ if(!S.dr)drillNew();const d=S.dr,pt=d.done?points(d.q,d.a):0;
+ const {num,...rest}=KIND;
+ $('typ').innerHTML=group('문제 유형','type',{...rest,num},d.type)+group('도전 난이도','lv',LV,d.lv)+qView(d.q,d.a,d.done)
+ +(d.done?`<div class="exp" role="status"><h3 class="${d.q.type==='essay'||pt===10?'good':'bad'}">${d.q.type==='essay'?'예시 답안과 비교해 보세요':pt===10?'정답입니다!':'다시 확인해 봅시다'}</h3>${solve(d.q)}${checks(d.q,d.a,0)}</div>`:'')
+ +`<div class="row">${d.done?'<button class="go" id="dn">다음 문제</button>':'<button class="go" id="dc">채점하기</button><button id="dn">다른 문제</button>'}<span class="msg" id="dm" role="status"></span></div>`;
+ qPic(d.q);
+}
+$('typ').addEventListener('click',e=>{const d=S.dr,b=e.target.closest('button');if(!b)return;
+ if(b.dataset.k){d[b.dataset.k]=b.dataset.k==='lv'?+b.dataset.v:b.dataset.v;drillNew();return drillView()}
+ if(b.id==='dn'){drillNew();return drillView()}
+ if(b.id==='dc'){if(!did(d.q,d.a))return $('dm').textContent='답을 모두 채운 뒤 채점하세요.';d.done=true;save();return drillView()}
+ if(answer(e,d.q,()=>d.a,v=>d.a=v))drillView()});
+$('typ').addEventListener('input',e=>{const d=S.dr;if(e.target.dataset.c){const k=+e.target.dataset.c.split(':')[1];d.a.c=d.a.c||[];d.a.c[k]=e.target.checked;save()}else answer(e,d.q,()=>d.a,v=>d.a=v)});
+
+/* ---------- 실전 모의고사: 계산 5, 보기 2, 표 1, 알맞은 말 1, 서술형 1 ---------- */
+function examNew(lv){
+ const L=lv===4?shuffle([1,1,1,2,2,2,2,3,3,3]):Array(10).fill(lv),qs=[],seen=new Set();
+ const plan=['pe','ke','me','me','work','bogi','bogi','table','word','essay'];
+ plan.forEach((t,i)=>{let q,k,n=0;do{q=KIND[t]?make(t,L[i]):{type:'num',a:t,c:gen(t,L[i])};k=stemOf(q).slice(0,t==='bogi'?22:200)}while(seen.has(k)&&n++<40);seen.add(k);qs.push(q)});
+ const now=new Date();S.ex={lv,qs:shuffle(qs),i:0,a:[],end:false,name:S.ex?.name||'',date:`${now.getFullYear()}년 ${now.getMonth()+1}월 ${now.getDate()}일`};save();
+}
+const LVX={1:'기본',2:'응용',3:'도전',4:'섞어서'};
+const total=()=>S.ex.qs.reduce((s,q,i)=>s+points(q,S.ex.a[i]),0);
+let warn=false;
+function examView(){
+ const x=S.ex,m=$('exm');
+ if(!x||x.start||!x.qs){
+  m.innerHTML=`<h2 class="big" style="margin-top:20px">실전 모의고사</h2><p class="stem">무작위 10문제, 100점 만점입니다. ${PASS}점 이상이면 상장을 받습니다.</p><p>계산 5문제, 보기 고르기 2문제, 표 채우기, 알맞은 말 고르기, 서술형이 1문제씩 나옵니다. 서술형은 마지막에 예시 답안과 비교해 스스로 채점합니다.</p><h3 style="margin:22px 0 8px">난이도를 고르면 바로 시작합니다</h3><div class="row">${Object.entries(LVX).map(([k,n])=>`<button class="go" data-go="${k}">${n}</button>`).join('')}</div>`;return}
+ if(!x.end){
+  const q=x.qs[x.i],left=x.qs.filter((q,i)=>!did(q,x.a[i])).length;
+  m.innerHTML=`<div class="dots" aria-label="문제 번호">${x.qs.map((q,i)=>`<button data-i="${i}" class="${did(q,x.a[i])?'did':''}" ${i===x.i?'aria-current="true"':''} aria-label="${i+1}번${did(q,x.a[i])?' 답함':''}">${i+1}</button>`).join('')}</div><h3>${x.i+1}번 문제</h3>${qView(q,x.a[x.i],false)}<div class="row"><button data-i="${x.i-1}" ${x.i?'':'disabled'}>이전</button>${x.i<9?`<button class="go" data-i="${x.i+1}">다음</button>`:''}<button id="sub" ${x.i===9?'class="go"':''}>${warn?'그래도 제출하기':'제출하기'}</button><span class="msg" role="status">${warn?`아직 ${left}문제를 풀지 않았습니다.`:''}</span><button id="again" style="margin-left:auto">난이도 다시 고르기</button></div>`;
+  qPic(q);return}
+ const s=total(),ok=s>=PASS;
+ m.innerHTML=`<h2 class="big" style="margin-top:16px" id="sc">${s}점</h2><p class="stem" id="sm">${ok?'축하합니다! 상장을 받을 자격을 얻었습니다.':`상장까지 ${PASS-s}점 남았습니다. 풀이를 확인하고 다시 도전해 보세요.`}</p>
+ <div id="cw" ${ok?'':'hidden'}><div class="row"><label for="who"><b>상장에 넣을 이름</b></label><input id="who" maxlength="12" value="${esc(x.name)}" autocomplete="off"><button id="png" class="go">상장 저장하기</button><span class="msg" id="pm" role="status"></span></div><svg id="cert" viewBox="0 0 860 608" role="img" aria-label="상장"></svg></div>
+ <h3 style="margin:20px 0 8px">문제별 결과와 풀이</h3>${x.qs.map((q,i)=>{const pt=points(q,x.a[i]);return`<details ${q.type==='essay'&&did(q,x.a[i])?'open':''}><summary><i class="${pt===10?'good':pt?'':'bad'}" id="p${i}">${pt}점</i>${i+1}번. ${KIND[q.type]}</summary><div class="stem plain">${stemOf(q)}</div>${q.type==='bogi'?`<div class="bogi">${q.s.map((t,j)=>`<p>${MARK[j]}. ${t.t}</p>`).join('')}</div>`:''}<p><b>내 답</b> ${mine(q,x.a[i])}</p><div class="exp">${solve(q)}${checks(q,x.a[i],i)}</div></details>`}).join('')}<div class="row"><button class="go" id="again">새 모의고사 도전</button></div>`;
+ cert();
+}
+const mine=(q,a)=>!did(q,a)&&!(q.type==='table'||q.type==='word')?'쓰지 않음':q.type==='num'?esc(a)+' '+model(q.a,q.c).unit:q.type==='bogi'?CIR[a]+' '+q.op[a]:q.type==='essay'?esc(a.t):(a||[]).filter(Boolean).map(esc).join(', ')||'쓰지 않음';
+function cert(){
+ const x=S.ex,n=esc((x.name||'').trim()||'이름을 입력하세요'),s=total(),F='font-family="Batang,Noto Serif KR,serif"';
+ const leaf=(cx,f)=>[0,1,2,3,4,5].map(i=>{const x=cx+f*(128+i*9-i*i*1.2),y=146-i*15;return`<ellipse cx="${x}" cy="${y}" rx="15" ry="6" fill="#c99a2e" transform="rotate(${f*(-20-i*12)} ${x} ${y})"/>`}).join('');
+ $('cert').innerHTML=`<defs><radialGradient id="cg" cx=".36" cy=".3" r=".8"><stop stop-color="#fff3b0"/><stop offset=".5" stop-color="#f2b92f"/><stop offset="1" stop-color="#a96b08"/></radialGradient></defs><rect width="860" height="608" fill="#fffdf5"/><rect x="18" y="18" width="824" height="572" fill="none" stroke="#b98519" stroke-width="10"/><rect x="34" y="34" width="792" height="540" fill="none" stroke="#dcb658" stroke-width="2.5"/>${[[34,34],[826,34],[34,574],[826,574]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="17" fill="#fffdf5" stroke="#b98519" stroke-width="5"/><circle cx="${a}" cy="${b}" r="7" fill="url(#cg)"/>`).join('')}${leaf(430,1)}${leaf(430,-1)}
+ <text x="430" y="122" text-anchor="middle" ${F} font-weight="700" font-size="62" letter-spacing="22" dx="11" fill="#1d1a2e">상장</text>
+ <text x="430" y="192" text-anchor="middle" ${F} font-size="23" fill="#8a5f0c">에너지 문제 완전 극복상 (${LVX[x.lv]==='섞어서'?'종합':LVX[x.lv]} 단계)</text>
+ <text x="430" y="262" text-anchor="middle" ${F} font-weight="700" font-size="42" fill="#1d1a2e">${n}</text><path d="M290 280H570" stroke="#dcb658" stroke-width="2"/>
+ ${['위 학생은 역학적 에너지 실전 모의고사에서',`100점 만점에 ${s}점을 받아 에너지 문제를 스스로`,'해결하는 뛰어난 실력을 보여 주었으므로','이 상장을 드립니다.'].map((t,i)=>`<text x="430" y="${326+i*37}" text-anchor="middle" ${F} font-size="25" fill="#1d1a2e">${t}</text>`).join('')}
+ <text x="430" y="492" text-anchor="middle" ${F} font-size="22" fill="#1d1a2e">${x.date}</text><text x="430" y="540" text-anchor="middle" ${F} font-weight="700" font-size="27" fill="#1d1a2e">에너지 문제 완전 극복</text>
+ <path d="M688 470L672 556L698 540L712 562L722 480ZM738 470L754 556L728 540L714 562L704 480Z" fill="#cf2a20"/><circle cx="713" cy="456" r="45" fill="url(#cg)" stroke="#a96b08" stroke-width="3"/><circle cx="713" cy="456" r="34" fill="none" stroke="#fff3b0" stroke-width="2.5"/><text x="713" y="470" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="36" fill="#7a4a04">${s}</text>`;
+}
+async function saveCert(){
+ const say=t=>{if($('pm'))$('pm').textContent=t};
+ if(!S.ex.name.trim())return say('이름을 먼저 입력하세요.');
+ try{
+  const v=$('cert').cloneNode(true);v.setAttribute('xmlns','http://www.w3.org/2000/svg');v.setAttribute('width',1720);v.setAttribute('height',1216);
+  const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(v));await im.decode();
+  const k=document.createElement('canvas');k.width=1720;k.height=1216;k.getContext('2d').drawImage(im,0,0,1720,1216);const blob=await new Promise(r=>k.toBlob(r,'image/png')),filename='에너지 문제 완전 극복 상장.png';
+  if(window.claude?.use){const d=await Promise.race([claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),4000))]);if(!d)return say('여기서는 저장할 수 없습니다. 화면을 캡처해 주세요.');await d.save({filename,data:blob});return say('저장했습니다.')}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);say('저장했습니다.');
+ }catch{say('저장하지 못했습니다. 화면을 캡처해 주세요.')}
+}
+$('exm').addEventListener('click',e=>{const x=S.ex,b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.go){examNew(+d.go);warn=false;return examView()}
+ if(b.id==='again'){S.ex={start:true,name:x.name};save();scrollTo(0,0);return examView()}
+ if(b.id==='png')return saveCert();
+ if(d.i!==undefined){x.i=Math.max(0,Math.min(9,+d.i));warn=false;save();return examView()}
+ if(b.id==='sub'){if(!warn&&x.qs.some((q,i)=>!did(q,x.a[i]))){warn=true;return examView()}x.end=true;warn=false;save();scrollTo(0,0);return examView()}
+ if(!x.end&&answer(e,x.qs[x.i],()=>x.a[x.i],v=>x.a[x.i]=v))examView()});
+$('exm').addEventListener('input',e=>{const x=S.ex,t=e.target;
+ if(t.id==='who'){x.name=t.value;cert();return save()}
+ if(t.dataset.c){const[i,k]=t.dataset.c.split(':').map(Number);x.a[i].c=x.a[i].c||[];x.a[i].c[k]=t.checked;save();const s=total(),ok=s>=PASS;$('p'+i).textContent=points(x.qs[i],x.a[i])+'점';$('sc').textContent=s+'점';$('sm').textContent=ok?'축하합니다! 상장을 받을 자격을 얻었습니다.':`상장까지 ${PASS-s}점 남았습니다. 풀이를 확인하고 다시 도전해 보세요.`;$('cw').hidden=!ok;return cert()}
+ if(!x.end)answer(e,x.qs[x.i],()=>x.a[x.i],v=>x.a[x.i]=v)});
+
+/* ---------- 동작 ---------- */
+function mark(){document.querySelectorAll('#lab .q').forEach(e=>e.classList.toggle('on',!!sel&&e.dataset.q===sel))}
+function stop(){cancelAnimationFrame(run);run=0;$('play').textContent='움직여 보기'}
+function play(){
+ if(run)return stop();
+ if(p>=.995)p=0;
+ let last=performance.now();$('play').textContent='멈추기';
+ const f=n=>{p=Math.min(1,p+Math.min(50,n-last)/2400);last=n;draw();if(p<1)run=requestAnimationFrame(f);else stop()};run=requestAnimationFrame(f);
+}
+$('play').onclick=play;
+$('scene').addEventListener('click',e=>{const t=e.target.closest('[data-p]');if(t){stop();p=+t.dataset.p;draw()}});
+$('pos').oninput=e=>{stop();p=+e.target.value;draw()};
+$('ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='rnd')return random();const{k,v}=b.dataset;if(k==='lv'){S.lv=+v;random()}else{set(k,v);redo()};document.querySelector(`[data-k="${k}"][data-v="${v}"]`)?.focus()});
+$('ctl').addEventListener('input',e=>{const k=e.target.dataset.n,c=C();if(!k||e.target.value==='')return;const[lo,hi]=limit(k,c),x=+e.target.value;if(!(x>=lo&&x<=hi))return;c[k]=x;tidy(c);
+ const o=$((e.target.type==='range'?'n_':'r_')+k);if(o.type==='range'&&x>+o.max)o.max=x;o.value=x;redo()});
+$('ctl').addEventListener('change',e=>{const k=e.target.dataset.n,c=C();if(!k||e.target.type==='range'&&k!=='h')return;const[lo,hi]=limit(k,c),x=+e.target.value;if(e.target.value!==''&&isFinite(x))c[k]=Math.min(hi,Math.max(lo,x));tidy(c);controls();redo()});
+$('sol').addEventListener('click',e=>{const m={mShow:'show',mTry:'try'}[e.target.id];if(m){S.mode=m;redo()}});
+$('sol').addEventListener('input',e=>{const i=e.target.id;if(i==='ta')T.ans=e.target.value;else if(/^t\d/.test(i))T.vals[+i.slice(1)]=e.target.value});
+$('lab').addEventListener('click',e=>{const q=e.target.closest('.q');if(q){sel=sel===q.dataset.q?'':q.dataset.q;mark()}});
+const save=()=>{try{localStorage.setItem('energy-lab-1',JSON.stringify(S))}catch{}};
+
+/* ---------- 표지 ---------- */
+const pic1=(k,y=0)=>`<svg viewBox="-50 -84 100 100" aria-hidden="true"><ellipse cy="3" rx="36" ry="6" opacity=".18"/><g transform="translate(0 ${y})">${ART[k]}</g></svg>`;
+$('gates').innerHTML=Object.entries(AREAS).map(([k,a],i)=>`<a href="#${k}" style="--c:${a.c}">${pic1(['cat','bike','cart','box'][i])}<b>${a.n}</b><span>${a.d}</span></a>`).join('')
++`<a class="wide" href="#types" style="--c:#8d5200"><b>교과서 유형별 연습</b><span>보기 고르기, 표 채우기, 알맞은 말 고르기, 서술형</span></a><a class="wide" href="#exam" style="--c:#cf2a20"><b>실전 모의고사 10문제</b><span>${PASS}점 이상이면 상장을 받습니다</span></a>`;
+const K=[[-40,610],[140,600],[330,480],[500,612],[830,350],[1040,618],[1240,500]];
+const cy=x=>{let i=0;while(i<K.length-2&&x>K[i+1][0])i++;const[a,b]=[K[i],K[i+1]],t=(x-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*(1-Math.cos(Math.PI*t))/2};
+{let d='',legs='',lace='';const far=s=>{let r='';for(let i=0;i<12;i++){const a=i*Math.PI/6,x=Math.cos(a)*s,y=Math.sin(a)*s;r+=`<path d="M0 0L${x} ${y}" stroke="#f7fbff" stroke-width="3"/>`}for(let i=0;i<12;i++){const a=i*Math.PI/6,x=Math.cos(a)*s,y=Math.sin(a)*s,f=['#e8392c','#ffd02e','#2fae7d','#f08a2b'][i%4];r+=`<path d="M${x-13} ${y+5}H${x+13}L${x+9} ${y+23}H${x-9}Z" fill="${f}"/><path d="M${x-15} ${y+5}Q${x} ${y-15} ${x+15} ${y+5}Z" fill="${f}"/><path d="M${x-10} ${y+5}H${x+10}V${y+12}H${x-10}Z" fill="#e6f7ff"/>`}return r};
+ const tent=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-60 0V-44H60V0Z" fill="#fff"/><path d="M-60 0V-44H-36V0ZM-12 0V-44H12V0ZM36 0V-44H60V0Z" fill="${c}"/><path d="M-72-42Q-22-62 0-108Q22-62 72-42Z" fill="#fff"/><path d="M-72-42Q-22-62 0-108Q-16-66-28-42ZM28-42Q16-66 0-108Q22-62 72-42Z" fill="${c}"/><path d="M0-108V-132" stroke="#4a4a5e" stroke-width="3"/><path d="M1-132L22-125L1-118Z" fill="#ffd02e"/></g>`;
+ for(let x=-40;x<=1240;x+=6)d+=(d?'L':'M')+x+' '+cy(x).toFixed(1);
+ for(let x=0;x<=1200;x+=40){const y=cy(x);legs+=`M${x} ${y}V664`;const n=Math.floor((664-y)/46);for(let i=0;i<n;i++){const a=664-i*46,b=a-46;if(b>cy(x+40)+6)lace+=`M${x} ${a}L${x+40} ${b}M${x+40} ${a}L${x} ${b}M${x} ${b}H${x+40}`}}
+ const car=i=>`<g id="w${i}"><g transform="scale(1.15)">${ART.cart}</g></g>`;
+ $('coaster').innerHTML=`<rect width="1200" height="700" fill="url(#gNight)"/><g class="deco"><circle cx="1010" cy="150" r="120" fill="#fff6c4" opacity=".16"/><circle cx="1010" cy="150" r="82" fill="#fff6c4" opacity=".28"/><circle cx="1010" cy="150" r="50" fill="#ffe56b"/>${cloud(1120,250,1.5)}${cloud(880,90,1.1)}${cloud(690,300,1)}</g><path d="M0 560Q120 430 260 520T520 480T800 500T1040 460T1200 500V670H0Z" fill="url(#gHillA)"/><path d="M0 610Q160 540 330 596T700 576T1000 590T1200 560V670H0Z" fill="url(#gHillB)"/>
+ <g transform="translate(1092 462)"><path d="M-58 196L0 0L58 196" stroke="#1f5ba8" stroke-width="11" fill="none"/><circle r="126" fill="none" stroke="#f7fbff" stroke-width="8"/><circle r="108" fill="none" stroke="#bcd6ee" stroke-width="3"/>${far(126)}<circle r="17" fill="url(#gGold)"/></g>
+ ${tent(655,664,.95,'#e8392c')}${tent(230,664,.8,'#f08a2b')}${[30,90,300,420,600,735,980].map((x,i)=>tree(x,664,i%2?1:1.3)).join('')}
+ <rect y="658" width="1200" height="42" fill="url(#gGrass)"/><path d="M0 660H1200" stroke="#b6ec8c" stroke-width="4"/>
+ <path d="${lace}" stroke="#dbe7f4" stroke-width="2"/><path d="${legs}" stroke="#fff" stroke-width="5.5"/><path d="${legs}" stroke="#90a4c0" stroke-width="1.5" transform="translate(2.2)"/>
+ <path d="M830 346V262" stroke="#f6f8fc" stroke-width="6"/><path d="M832 262Q856 250 878 262T922 260V296Q900 306 878 298T832 298Z" fill="url(#gRed)"/>
+ <path d="${d}" stroke="#7d0e0b" stroke-width="19" fill="none" transform="translate(0 4)"/><path d="${d}" stroke="#e8392c" stroke-width="13" fill="none"/><path d="${d}" stroke="#ffb6a8" stroke-width="3.5" fill="none" transform="translate(0 -4)"/><path d="${d}" stroke="#7d0e0b" stroke-width="13" stroke-dasharray="3 15" fill="none" opacity=".55"/>${[0,1,2].map(car).join('')}`}
+let cx=900,up=0,t0=0;
+const seat=()=>[0,1,2].forEach(i=>{const x=cx-i*60,a=Math.atan2(cy(x+6)-cy(x-6),12)*57.3;$('w'+i).setAttribute('transform',`translate(${x} ${cy(x)-6}) rotate(${a})`)});
+const ride=n=>{const dt=Math.min(40,n-t0)/1000;t0=n;if(!$('home').hidden){const sl=Math.hypot(1,(cy(cx+4)-cy(cx-4))/8),v=cx>500&&cx<840?140:Math.max(140,Math.sqrt(520*Math.max(0,cy(cx)-40)));cx+=v*dt/sl;if(cx>1380)cx=-20;seat();up=requestAnimationFrame(ride)}else up=0};
+
+/* ---------- 화면 전환 ---------- */
+function route(){
+ const a=location.hash.slice(1),lab=a in AREAS,ex=a==='exam',ty=a==='types',home=!lab&&!ex&&!ty;stop();$('home').hidden=!home;$('lab').hidden=!lab;$('exam').hidden=!ex;$('types').hidden=!ty;scrollTo(0,0);
+ const links=`<a href="#home"><b>에너지 문제 완전 극복</b></a>`+[...Object.entries(AREAS).map(([k,x])=>[k,x.n]),['types','유형별 연습'],['exam','모의고사']].map(([k,n])=>`<a href="#${k}" ${k===a?'aria-current="page"':''}>${n}</a>`).join('');
+ for(const i of['nav','nav2','nav3'])$(i).innerHTML=links;
+ $('typ').innerHTML=$('exm').innerHTML='';
+ if(ex)return examView();if(ty)return drillView();
+ if(!lab){seat();if(!calm&&!up){t0=performance.now();up=requestAnimationFrame(ride)}return}
+ area=a;p=.6;sel='';
+
+ controls();redo();
+}
+function start(d){
+ try{d=d&&d.all?d:JSON.parse(localStorage.getItem('energy-lab-1'))}catch{}
+ if(d&&d.all){const f=fresh();for(const k in f)Object.assign(f[k],d.all[k]);S={all:f,mode:d.mode==='try'?'try':'show',lv:LV[d.lv]?d.lv:1,ex:d.ex||null,dr:d.dr||null}}
+ window.claude?.hot?.snapshot?.(()=>S);route();
+}
+addEventListener('hashchange',route);
+window.LAB={gen,S:()=>S,make,points,examNew,examView,drillView,picture,model,story,fresh,OBJS,FIND,AREAS,fmt,random,C:()=>C(),area:()=>area};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
